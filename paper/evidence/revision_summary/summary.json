@@ -1,0 +1,12 @@
+{
+  "mle_stationary": 6392,
+  "mle_fits": 6400,
+  "map_stationary": 4800,
+  "curved_stationary": 750,
+  "curved_boundary": 0,
+  "reference_log": 9.903189379656396e-14,
+  "reference_score": 2.566835632933362e-13,
+  "reference_hessian": 3.985877627520069e-12,
+  "adaptive_log": 7.576161920042068e-13,
+  "adaptive_score": 1.4099832412739488e-12
+}

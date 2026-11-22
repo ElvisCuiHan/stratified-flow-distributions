@@ -1,0 +1,49 @@
+\section{Single-Cell Prediction from Tube Membership}
+\label{sec:application}
+We predict a withheld marker-gene proxy in the public PBMC3k collection
+\citep{tenxgenomics2016pbmc3k}. In each of 25 splits, 2160 cells train the
+representation and 540 are held out. Eighteen predeclared marker genes are
+excluded from predictor normalization and selection. Training cells alone
+determine gene filtering, the 1000 selected nonmarker genes, scaling,
+clipping, and two-component PCA. Test cells use those transforms. Density
+scores refer to this two-dimensional representation, not the gene-count space.
+
+An MST-skeleton tube with Gaussian residual is compared with Gaussian, GMM,
+and KDE densities. Mean test log density is \PBMCDensitySFD{} for SFD,
+\PBMCDensityGMM{} for GMM-8, and \PBMCDensityKDE{} for KDE
+(Figure~\ref{fig:pbmc}); both controls predict density better than SFD.
+We then add posterior tube odds to a logistic readout of the two PCs and
+KDE log density. Conditional on the training fit, these odds are a
+deterministic nonlinear function of the same PCs.
+
+The outcome is a B-marker proxy, not an independent cell-type label.
+To compare nonlinear representations, a second experiment fits gene
+selection, PCA and density features anew inside each inner training split,
+selects each readout by validation log loss, and refits on all outer training
+cells. Seven readouts share the same inner and outer splits, with four tuning
+candidates each (Appendix~\ref{app:revision-experiments}). The comparison
+includes SFD odds added to GMM memberships, boosted trees and radial-basis
+function (RBF) features of the PCs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/revision_pbmc.pdf}
+\caption{Fully nested PBMC prediction. Small points show the 25 outer
+cell splits; diamonds show means. Negative paired changes improve on the
+GMM-membership readout. These are repeated splits of one collection.}
+\label{fig:revision-pbmc}
+\end{figure}
+
+Mean test log loss is \RevLossDensity{} for PCs plus density,
+\RevLossSFD{} after adding SFD odds, and \RevLossGMM{} with seven GMM
+memberships. Adding SFD odds to the GMM readout gives \RevLossGMMSFD{},
+a paired change of \RevAddedSFD{} (split SD \RevAddedSFDSD{}).
+Boosted and RBF readouts give \RevLossBoost{} and \RevLossRBF{}, respectively
+(Figure~\ref{fig:revision-pbmc}). The full comparison separates the value of
+a scalar allocation feature for a linear readout from the predictive value
+of more flexible functions of the same coordinates. Here the additional
+SFD feature contributes little once GMM memberships are present, while
+the RBF readout attains a similar mean loss using the PCs alone.
+The earlier readout
+comparison is retained in Appendix~\ref{app:controls}; its representation
+was fitted on all outer training cells before inner tuning.

@@ -1,0 +1,6 @@
+* text=auto
+# Frozen artifacts are verified byte-for-byte, including their line endings.
+paper/evidence/** -text -whitespace
+evidence/** -text -whitespace
+data/derived/** -text -whitespace
+paper/sn-jnl.cls -text -whitespace

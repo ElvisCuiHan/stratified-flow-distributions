@@ -137,6 +137,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("verify")
     commands.add_parser("paper")
+    commands.add_parser("revision-verify")
+    commands.add_parser("revision-figures").add_argument("--out",type=Path,required=True)
     for name in ("figures", "elvis", "smoke"):
         commands.add_parser(name).add_argument("--out", type=Path, required=True)
     long = commands.add_parser("fit", help="Explicit full-size fitting; may take hours")
@@ -146,6 +148,11 @@ def main():
     args = parser.parse_args()
     if args.command == "verify":
         verify()
+    elif args.command == "revision-verify":
+        run("audit_revision_formal.py", ["--base", "paper/evidence/revision_formal"])
+    elif args.command == "revision-figures":
+        out = fresh(args.out)
+        run("export_revision_formal.py", ["--base", "paper/evidence/revision_formal", "--out", out])
     elif args.command == "figures":
         figures(args.out)
     elif args.command == "elvis":

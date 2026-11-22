@@ -1,0 +1,72 @@
+{
+  "out": "paper/evidence/revision_formal/identification_n400",
+  "reps": 200,
+  "n": 400,
+  "seed": 20261129,
+  "max_seconds": 1194.9997067910153,
+  "stage": "formal",
+  "runner": "scripts/run_revision_identification_pilot.py",
+  "evidence_stage": "formal",
+  "protocol": "134_revision_formal_contract_20261029.md",
+  "deltas": [
+    0,
+    0.05,
+    0.2,
+    1.0
+  ],
+  "true_weights": [
+    0.2,
+    0.3,
+    0.5
+  ],
+  "starts": [
+    [
+      0.1,
+      0.4,
+      0.5
+    ],
+    [
+      0.4,
+      0.1,
+      0.5
+    ],
+    [
+      0.25,
+      0.25,
+      0.5
+    ],
+    [
+      0.15,
+      0.15,
+      0.7
+    ]
+  ],
+  "priors": [
+    [
+      0.1,
+      0.4,
+      0.5
+    ],
+    [
+      0.25,
+      0.25,
+      0.5
+    ],
+    [
+      0.4,
+      0.1,
+      0.5
+    ]
+  ],
+  "runtime": {
+    "python": "3.12.4",
+    "numpy": "2.5.1",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0"
+  },
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

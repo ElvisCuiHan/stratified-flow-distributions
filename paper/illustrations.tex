@@ -1,0 +1,27 @@
+\section{Geometric Examples}
+\label{sec:illustrations}
+In Figure~\ref{fig:elvis-example} the curves were fixed and we drew points
+around them. A single circle makes the distinction between a branch and
+its observations especially clear.
+
+\paragraph{A circular branch and a volcano-shaped density.}
+Take $\gamma(s)=1.2(\cos 2\pi s,\sin 2\pi s)$, uniform $S\in[0,1]$,
+kernel covariance $0.16^2I_2$ and branch mass $0.94$. A centered Gaussian
+residual has mass $0.06$ and covariance $1.25^2I_2$. The resulting
+Lebesgue density concentrates around the ring while its centerline carries
+zero observation probability. Figure~\ref{fig:volcano} displays the density,
+an empirical histogram and the radial law. The construction separates a
+branch's geometric image from its probability mass and observation width.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\linewidth,clip]{figures/volcano_density.pdf}
+\caption{A circular Gaussian tube produces a volcano-shaped density.
+(a) The specified density. (b) A bivariate histogram of 16,000 draws,
+normalized by the full sample size. Bottom: sampled radii and their
+density $2\pi r p(r)$, where $r=\|x\|$ and $p(r)$ is the rotationally
+symmetric planar density evaluated at radius $r$.}
+\label{fig:volcano}
+\end{figure}
+\input{main_visual_examples.tex}
+\FloatBarrier

@@ -1,65 +1,172 @@
 \section{Finite-Grid Optimization and Approximation}
 \label{app:numerical-theory}
-\subsection{Proof of Fixed-Quadrature GEM Monotonicity}
-For Proposition~\ref{prop:gem}, write $p_\theta(x,z)$ for the normalized
-finite-grid joint density and $r_i(z)=p_{\theta^{\mathrm{old}}}(x_i,z)/
-p_{\theta^{\mathrm{old}}}(x_i)$ for the old posterior. On labels with
-$r_i(z)>0$, Jensen's inequality gives
+\subsection{Exact Branches and Noisy-Kernel Quadrature}
+\label{app:exact-grid}
+The quadrature likelihood in Section~\ref{sec:learning} integrates
+common-reference kernel densities. A Dirac observation kernel on an exact
+continuous branch does not satisfy that prescription. For example, take
+$\gamma(s)=(s,0)$, $0\le s\le1$, and $h(s)=1$. For any finite set
+$A_M=\{\gamma(s_1),\ldots,\gamma(s_M)\}$ and positive weights summing to one,
 \[
- \log p_\theta(x_i)\ge
-  \sum_{z:r_i(z)>0}r_i(z)\log\frac{p_\theta(x_i,z)}{r_i(z)}.
+ P=\gamma_\#(ds),\qquad P_M=\sum_{m=1}^M\kappa_m\delta_{\gamma(s_m)},
+ \qquad P(A_M)=0,\quad P_M(A_M)=1.
 \]
-The bound is exact at the old iterate. Summing and subtracting the fixed
-penalty gives $F_n(\theta)\ge Q(\theta\mid\theta^{\mathrm{old}})
--\operatorname{Pen}(\theta)+\sum_i\operatorname{Ent}(r_i)$.
-The entropy is constant during the step. A nondecreasing penalized $Q$
-therefore implies a nondecreasing observed objective. Zero old posterior
-terms use $0\log0=0$; a proposed zero likelihood on a positive old posterior
-cannot improve a finite auxiliary objective. The branch-node term uses
-$\log\kappa_{bm}=\log w_{bm}+\log h_b(s_{bm})-\log C_b$ throughout.
+Consequently, with $d_{\mathrm{TV}}(P,Q)=\sup_A|P(A)-Q(A)|$,
+\[
+ d_{\mathrm{TV}}(P,P_M)=1,\qquad
+ \frac{dP_M}{d(P+P_M)}(X)=0\quad P\text{-almost surely}.
+\]
+Even a weakly convergent sequence of such node laws has zero likelihood
+almost surely for observations drawn from $P$. An exact-branch density
+must instead be evaluated intrinsically and converted to the common
+reference (Appendix~\ref{app:calculus}). Adding nondegenerate observation
+noise changes the law and permits density quadrature; normalization alone
+does not establish its approximation accuracy. The bounds below apply
+when their stated density or score-error conditions hold.
+
+\subsection{Occupancy and Mass Updates}
+For the branch-node responsibilities $r_{ibm}$ in Section~\ref{sec:learning},
+let $n_b^{\mathrm{eff}}=\sum_{i,m}r_{ibm}$ be the effective branch count.
+With responsibilities held at the old iterate, Equation~\ref{eq:occupancy}
+is
+\[
+ \sum_{i,m}r_{ibm}\log h_b(s_{bm};\eta_b)
+                 -n_b^{\mathrm{eff}}\log C_b(\eta_b).
+\]
+Thus the occupancy update includes the derivative of $\log C_b$.
+For any component $c$, let $n_c^{\mathrm{eff}}$ sum its posterior
+responsibilities over observations, and over nodes for a branch. A
+Dirichlet penalty on the outer masses, with concentrations $\alpha_c>1$,
+gives the update
+\[
+ \pi_c^{\mathrm{new}}
+ =\frac{n_c^{\mathrm{eff}}+\alpha_c-1}
+        {\sum_{c'\in\mathcal K}(n_{c'}^{\mathrm{eff}}+\alpha_{c'}-1)}.
+\]
+Penalties on other parameters remain in their respective blocks.
+
+\subsection{Proof of Fixed-Quadrature GEM Monotonicity}
+For Proposition~\ref{prop:gem}, write $p_\vtheta(x,z)$ for the normalized
+finite-grid joint density and $r_i(z)=p_{\vtheta^{\mathrm{old}}}(x_i,z)/
+p_{\vtheta^{\mathrm{old}}}(x_i)$ for the old posterior. Here $z$ ranges
+over finite latent labels,
+\[
+ Q(\vtheta\mid\vtheta^{\mathrm{old}})=\sum_{i,z}r_i(z)\log p_\vtheta(x_i,z)
+\]
+is the expected complete-data log likelihood, and posterior entropy is
+\[
+ \operatorname{Ent}(r_i)=-\sum_zr_i(z)\log r_i(z).
+\]
+\begin{proof}[Proof of Proposition~\ref{prop:gem}]
+Jensen's inequality on labels with $r_i(z)>0$ gives
+\begin{align*}
+ \log p_\vtheta(x_i)
+ &\ge\log\sum_{z:r_i(z)>0}r_i(z)\frac{p_\vtheta(x_i,z)}{r_i(z)}\\
+ &\ge\sum_{z:r_i(z)>0}r_i(z)\log p_\vtheta(x_i,z)
+       +\operatorname{Ent}(r_i).
+\end{align*}
+Both inequalities are equalities at $\vtheta=\vtheta^{\mathrm{old}}$.
+Subtracting that equality from the summed bound yields
+\begin{align*}
+ F_n(\vtheta)-F_n(\vtheta^{\mathrm{old}})
+ &\ge Q(\vtheta\mid\vtheta^{\mathrm{old}})-\operatorname{Pen}(\vtheta)\\
+ &\quad-Q(\vtheta^{\mathrm{old}}\mid\vtheta^{\mathrm{old}})
+       +\operatorname{Pen}(\vtheta^{\mathrm{old}})\\
+ &=\mathcal Q_t(\vtheta)-\mathcal Q_t(\vtheta^{\mathrm{old}}),
+ \qquad \vtheta^{\mathrm{old}}=\vtheta^{(t)}.
+\end{align*}
+The conclusion follows when the last difference is nonnegative.
+Zero posterior terms contribute zero; a proposed zero joint density on a
+positive-posterior label gives $Q=-\infty$ and cannot improve a finite $Q$.
+\end{proof}
+The branch-node log density includes
+\[
+ \log\kappa_{bm}=\log w_{bm}+\log h_b(s_{bm})-\log C_b.
+\]
 Changing the grid or dropping its normalizer changes this argument's
 objective and is not covered by the proposition.
 
 \subsection{Numerical Likelihood and Root-n Inference}
+A normalized grid defines a valid probability model at every resolution.
+Using its estimates for inference about the continuous-branch model
+requires a further check: numerical score error must be smaller than
+sampling error. The next result states that requirement.
+
 \begin{proposition}[Transfer from a numerical likelihood]
 \label{prop:numerical-transfer}
-Under Theorem~\ref{thm:regular-finite-sfd}, let $\hat\theta_n$ be its
-consistent interior exact-likelihood maximizer, and let $\tilde\theta_n$
+Under Theorem~\ref{thm:regular-finite-sfd}, let $\hat\vtheta_n$ be its
+consistent interior exact-likelihood maximizer, and let $\tilde\vtheta_n$
 be consistent for the same target under a differentiable numerical criterion
-$\tilde\ell_n$. On a fixed neighborhood $N$ of $\theta_0$, assume
+$\tilde\ell_n$. On a fixed neighborhood $N$ of $\vtheta_0$, assume
 \[
- \|\nabla\tilde\ell_n(\tilde\theta_n)\|=o_p(\sqrt n),\qquad
- \sup_{\theta\in N}\|\nabla\tilde\ell_n(\theta)
-                           -\nabla\ell_n(\theta)\|=o_p(\sqrt n).
+ \|\nabla\tilde\ell_n(\tilde\vtheta_n)\|=o_p(\sqrt n),\qquad
+ \sup_{\vtheta\in N}\|\nabla\tilde\ell_n(\vtheta)
+                           -\nabla\ell_n(\vtheta)\|=o_p(\sqrt n).
 \]
-Then $\sqrt n(\tilde\theta_n-\hat\theta_n)=o_p(1)$. If also
+Then $\sqrt n(\tilde\vtheta_n-\hat\vtheta_n)=o_p(1)$. If also
 \[
- \sup_{\theta\in N}n^{-1}\|\nabla^2\tilde\ell_n(\theta)
-                           -\nabla^2\ell_n(\theta)\|=o_p(1),
+ \sup_{\vtheta\in N}n^{-1}\|\nabla^2\tilde\ell_n(\vtheta)
+                           -\nabla^2\ell_n(\vtheta)\|=o_p(1),
 \]
-then $-n^{-1}\nabla^2\tilde\ell_n(\tilde\theta_n)\to_p I_0$.
+then $-n^{-1}\nabla^2\tilde\ell_n(\tilde\vtheta_n)\to_p I_0$.
 \end{proposition}
 \begin{proof}
-The two score conditions give $\nabla\ell_n(\tilde\theta_n)=o_p(\sqrt n)$.
-Subtract the zero exact score at $\hat\theta_n$ and integrate the exact
-Hessian along their joining segment. Consistency and the local envelope
-argument in Appendix~\ref{app:regular-theory} make that Hessian divided by
-$n$ tend to $-I_0$. Inverting the score difference proves the estimator
-claim. The additional Hessian discrepancy gives the information claim.
+On the event $\tilde\vtheta_n\in N$, whose probability tends to one,
+\[
+ \|\nabla\ell_n(\tilde\vtheta_n)\|
+ \le\|\nabla\tilde\ell_n(\tilde\vtheta_n)\|
+   +\sup_{\vtheta\in N}\|\nabla\tilde\ell_n(\vtheta)
+                              -\nabla\ell_n(\vtheta)\|
+ =o_p(\sqrt n).
+\]
+Define the segment-averaged exact Hessian
+\[
+ \overline H_n=\frac1n\int_0^1\nabla^2\ell_n
+  \{\hat\vtheta_n+t(\tilde\vtheta_n-\hat\vtheta_n)\}\,dt.
+\]
+Consistency and the local envelope in Appendix~\ref{app:regular-theory}
+give $\overline H_n\to_p-I_0$. Since
+$\nabla\ell_n(\hat\vtheta_n)=0$ with probability tending to one,
+\[
+ \sqrt n(\tilde\vtheta_n-\hat\vtheta_n)
+ =\overline H_n^{-1}n^{-1/2}\nabla\ell_n(\tilde\vtheta_n)=o_p(1).
+\]
+With the additional Hessian bound,
+\begin{align*}
+ \bigl\|-n^{-1}\nabla^2\tilde\ell_n(\tilde\vtheta_n)-I_0\bigr\|
+ &\le\sup_{\vtheta\in N}n^{-1}
+       \|\nabla^2\tilde\ell_n(\vtheta)-\nabla^2\ell_n(\vtheta)\|\\
+ &\quad+\bigl\|-n^{-1}\nabla^2\ell_n(\tilde\vtheta_n)-I_0\bigr\|
+ =o_p(1).
+\end{align*}
 \end{proof}
 
 The rates matter even for normalized densities. In the residual-only normal
-submodel, take $p_\theta(x)=\phi_1(x;\theta,1)$ and
-$\tilde p_{n,\theta}(x)=\phi_1(x;\theta+\epsilon_n,1)$ with
-$\epsilon_n=n^{-1/4}$. Under iid $\Normal(0,1)$ data, the average criterion
-difference vanishes uniformly on compact parameter sets, average scores
-differ by $-\epsilon_n\to0$, and Hessians agree. Yet
-$\tilde\theta_n-\hat\theta_n=-\epsilon_n$ and its root-$n$ multiple diverges.
+submodel with scalar mean $\vartheta\in\R$, take $p_\vartheta(x)=\phi_1(x;\vartheta,1)$ and
+$\tilde p_{n,\vartheta}(x)=\phi_1(x;\vartheta+\epsilon_n,1)$ with
+$\epsilon_n=n^{-1/4}$. With $\bar X_n=n^{-1}\sum_iX_i$, direct calculation gives
+\begin{align*}
+ n^{-1}(\tilde\ell_n-\ell_n)(\vartheta)
+ &=\epsilon_n(\bar X_n-\vartheta)-\tfrac12\epsilon_n^2,\\
+ n^{-1}(\tilde\ell_n'-\ell_n')(\vartheta)&=-\epsilon_n,
+ \qquad \tilde\ell_n''(\vartheta)=\ell_n''(\vartheta)=-n,\\
+ \hat\vartheta_n&=\bar X_n,\qquad
+ \tilde\vartheta_n=\bar X_n-\epsilon_n,\qquad
+ \sqrt n(\tilde\vartheta_n-\hat\vartheta_n)=-n^{1/4}.
+\end{align*}
+Under iid $\Normal(0,1)$ data, the average criterion difference vanishes
+uniformly on compact parameter sets and average scores agree asymptotically,
+but the root-$n$ estimator difference diverges.
 Transfer to the continuous law requires average score error
 $o_p(n^{-1/2})$, not just $o_p(1)$. A fixed normalized grid can instead be
 treated as the statistical model in its own right.
 
 \subsection{Mixture and Responsibility Perturbations}
+The next three bounds describe different effects of approximation:
+changes in the mixture law, in the fitted log likelihood, and in posterior
+component probabilities. Each controls its stated quantity; a density
+or criterion bound alone does not imply the score rate above.
+
 \begin{proposition}[Mixture stability on a fixed stratum set]
 \label{prop:mixture-stability}
 Let $Q=\sum_c\pi_cQ_c$ and $\tilde Q=\sum_c\tilde\pi_c\tilde Q_c$ have
@@ -70,7 +177,8 @@ $d_{\mathrm{TV}}(P,Q)=\sup_A|P(A)-Q(A)|$,
  \tfrac12\sum_c|\pi_c-\tilde\pi_c|
  +\sum_c(\pi_c\wedge\tilde\pi_c)d_{\mathrm{TV}}(Q_c,\tilde Q_c).
 \]
-If all components are supported on a set of diameter $D<\infty$, then for
+Here $\pi_c\wedge\tilde\pi_c$ is the smaller component mass and the
+supremum ranges over measurable events. If all components are supported on a set of diameter $D<\infty$, then for
 $p\ge1$,
 \[
  W_p^p(Q,\tilde Q)\le
@@ -79,52 +187,98 @@ $p\ge1$,
 \]
 \end{proposition}
 \begin{proof}
-Set $\alpha_c=\pi_c\wedge\tilde\pi_c$. Couple the shared mass $\alpha_c$
-within component $c$ using a total-variation-optimal coupling. Couple the
-remaining mass arbitrarily. Its total weight is
-$1-\sum_c\alpha_c=\frac12\sum_c|\pi_c-\tilde\pi_c|$, giving the first
-bound. For Wasserstein distance, use optimal or arbitrarily close-to-optimal
-component couplings and transport the unmatched mass at cost at most $D^p$
-per unit mass. Taking the infimum gives the second bound. The diameter
-assumption is not asserted for unbounded Gaussian tubes.
+Set $\alpha_c=\pi_c\wedge\tilde\pi_c$ and
+$\beta=1-\sum_c\alpha_c=\frac12\sum_c|\pi_c-\tilde\pi_c|$.
+The unmatched measures
+$R=\sum_c(\pi_c-\alpha_c)Q_c$ and
+$\widetilde R=\sum_c(\tilde\pi_c-\alpha_c)\widetilde Q_c$
+both have mass $\beta$. For every measurable $A$,
+\begin{align*}
+ |Q(A)-\widetilde Q(A)|
+ &\le\sum_c\alpha_c|Q_c(A)-\widetilde Q_c(A)|
+       +|R(A)-\widetilde R(A)|\\
+ &\le\sum_c\alpha_c d_{\mathrm{TV}}(Q_c,\widetilde Q_c)+\beta.
+\end{align*}
+Taking the supremum proves the TV bound.
+
+Here $W_p$ is the order-$p$ Wasserstein distance for Euclidean transport
+cost; this $p$ is an order, not the parameter dimension. Let $\Gamma_c$
+couple $Q_c,\widetilde Q_c$ with transport cost within $\epsilon>0$ of
+$W_p^p(Q_c,\widetilde Q_c)$. If $\beta>0$, the probability measure
+\[
+ \Gamma=\sum_c\alpha_c\Gamma_c+\beta^{-1}R\otimes\widetilde R
+\]
+couples $Q,\widetilde Q$; omit the last term when $\beta=0$. On the common
+diameter-$D$ support,
+\[
+ W_p^p(Q,\widetilde Q)
+ \le\int\|x-y\|^p\,d\Gamma(x,y)
+ \le\sum_c\alpha_c\{W_p^p(Q_c,\widetilde Q_c)+\epsilon\}+\beta D^p.
+\]
+Let $\epsilon\downarrow0$. The bounded-support assumption is not asserted
+for unbounded Gaussian tubes.
 \end{proof}
 
 \begin{proposition}[Relative quadrature error controls log likelihood]
 \label{prop:relative-quadrature}
-Suppose $p_\theta(x_i)$ and $\tilde p_\theta(x_i)$ are finite and positive
-and, uniformly over $\theta\in\Theta_0$ and all observations,
+Let $\Theta_0\subseteq\Theta$ be the parameter set under comparison and
+$0\le\epsilon<1$ a relative-error tolerance.
+Suppose $p_\vtheta(x_i)$ and $\tilde p_\vtheta(x_i)$ are finite and positive
+and, uniformly over $\vtheta\in\Theta_0$ and all observations,
 \[
- \left|\tilde p_\theta(x_i)/p_\theta(x_i)-1\right|\le\epsilon<1.
+ \left|\tilde p_\vtheta(x_i)/p_\vtheta(x_i)-1\right|\le\epsilon<1.
 \]
 Then
 \[
- \sup_{\theta\in\Theta_0}|\tilde\ell_n(\theta)-\ell_n(\theta)|
+ \sup_{\vtheta\in\Theta_0}|\tilde\ell_n(\vtheta)-\ell_n(\vtheta)|
        \le-n\log(1-\epsilon)\le2n\epsilon
        \quad\text{if }\epsilon\le1/2.
 \]
 \end{proposition}
 \begin{proof}
-Each density ratio lies between $1-\epsilon$ and $1+\epsilon$. Take
-logarithms, sum, and use $\log(1+\epsilon)\le-\log(1-\epsilon)$.
-The last bound follows from $-\log(1-\epsilon)\le2\epsilon$ on $[0,1/2]$.
+For every $\vtheta\in\Theta_0$ and observation $i$,
+\[
+ 1-\epsilon\le\frac{\tilde p_\vtheta(x_i)}{p_\vtheta(x_i)}\le1+\epsilon
+ \quad\Longrightarrow\quad
+ \left|\log\frac{\tilde p_\vtheta(x_i)}{p_\vtheta(x_i)}\right|
+ \le-\log(1-\epsilon).
+\]
+Consequently,
+\[
+ |\tilde\ell_n(\vtheta)-\ell_n(\vtheta)|
+ \le\sum_i\left|\log\frac{\tilde p_\vtheta(x_i)}{p_\vtheta(x_i)}\right|
+ \le-n\log(1-\epsilon),\qquad
+ -\log(1-\epsilon)=\int_0^\epsilon\frac{dt}{1-t}\le2\epsilon
+\]
+for $\epsilon\le1/2$. Taking the supremum proves the result.
 This is a criterion bound; it does not establish the score rates in
 Proposition~\ref{prop:numerical-transfer}.
 \end{proof}
 
 \begin{proposition}[Softmax responsibility perturbation]
 \label{prop:softmax-perturbation}
-For finite log-score vectors $a,\tilde a$, let
+For finite log-score vectors $a,\tilde a\in\R^L$ on the same $L$ labels, let
 $r_z=e^{a_z}/\sum_u e^{a_u}$ and
 $\tilde r_z=e^{\tilde a_z}/\sum_u e^{\tilde a_u}$.
-If $\max_z|a_z-\tilde a_z|\le\delta$, then
+Here $z,u\in\{1,\ldots,L\}$ index labels. If
+$\max_z|a_z-\tilde a_z|\le\delta$ for an error tolerance $\delta\ge0$, then
 \[
  e^{-2\delta}\le\tilde r_z/r_z\le e^{2\delta},\qquad
  \sum_z|\tilde r_z-r_z|\le e^{2\delta}-1.
 \]
 \end{proposition}
 \begin{proof}
-Exponentiation bounds each numerator ratio by $e^{\pm\delta}$; summation
-gives the same bounds for the normalizing-constant ratio. Division gives
-$e^{\pm2\delta}$. Thus
-$|\tilde r_z-r_z|\le(e^{2\delta}-1)r_z$; summing proves the result.
+The score bound implies
+\[
+ e^{-\delta}\le e^{\tilde a_z-a_z}\le e^\delta,\qquad
+ e^{-\delta}\le\sum_u r_u e^{\tilde a_u-a_u}\le e^\delta.
+\]
+Therefore
+\[
+ \frac{\tilde r_z}{r_z}
+ =\frac{e^{\tilde a_z-a_z}}{\sum_u r_u e^{\tilde a_u-a_u}}
+ \in[e^{-2\delta},e^{2\delta}],\qquad
+ \sum_z|\tilde r_z-r_z|
+ \le\sum_z r_z(e^{2\delta}-1)=e^{2\delta}-1.
+\]
 \end{proof}

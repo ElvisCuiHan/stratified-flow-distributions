@@ -1,6 +1,6 @@
 # Reproducing the Paper
 
-The release accompanies the 27 October 2026, 34-page author preprint.
+This package accompanies the signed Computational Statistics working manuscript.
 It contains executable software, archived numeric evidence, and document
 sources. It is not a claim that every historical fit has been rerun for
 this release.
@@ -26,7 +26,9 @@ package versions can affect numerical and visual agreement.
 
 ```bash
 python reproduce.py verify
+python reproduce.py revision-verify
 python reproduce.py figures --out runs/figures
+python reproduce.py revision-figures --out runs/revision-figures
 ```
 
 Verification checks unique run keys, the full score-row counts, recomputed
@@ -39,6 +41,10 @@ their row-count checks do not certify optimizer convergence.
 The Python result export regenerates the pastel known-skeleton figure,
 the classical/copula controls, and checked interval tables. No new fitting,
 scoring, method selection, or observations are involved.
+
+The revision commands check and replay the formal grouped-identification,
+curved-branch and fully nested PBMC studies. Their frozen design and opt-in
+rerun command are described in [Revision Experiments](REVISION_REPRODUCTION.md).
 
 The three main mechanism/geometry/PBMC result figures use R:
 

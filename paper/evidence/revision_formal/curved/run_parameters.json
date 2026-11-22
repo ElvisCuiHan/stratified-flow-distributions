@@ -1,0 +1,72 @@
+{
+  "out": "paper/evidence/revision_formal/curved",
+  "reps": 25,
+  "n_train": 1000,
+  "n_test": 1000,
+  "seed": 20262129,
+  "max_seconds": 1179.7412432499696,
+  "stage": "formal",
+  "grids": [
+    12,
+    24,
+    48,
+    96,
+    192
+  ],
+  "runner": "scripts/run_revision_curved_pilot.py",
+  "evidence_stage": "formal",
+  "protocol": "134_revision_formal_contract_20261029.md",
+  "starts": [
+    [
+      0.8472978603872034,
+      0.0,
+      0.0,
+      -2.120263536200091
+    ],
+    [
+      2.1972245773362196,
+      1.0,
+      -1.0,
+      -1.3862943611198906
+    ],
+    [
+      0.0,
+      -1.0,
+      1.0,
+      -2.8134107167600364
+    ]
+  ],
+  "bounds": [
+    [
+      -4.0,
+      4.0
+    ],
+    [
+      -4.0,
+      4.0
+    ],
+    [
+      -4.0,
+      4.0
+    ],
+    [
+      -3.506557897319982,
+      -0.6931471805599453
+    ]
+  ],
+  "reference_grids": [
+    384,
+    768
+  ],
+  "runtime": {
+    "python": "3.12.4",
+    "numpy": "2.5.1",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0"
+  },
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

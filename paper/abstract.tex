@@ -1,0 +1,21 @@
+When observations cluster along curves, a lower density peak can mean
+fewer observations on a branch or more scatter around it. Distinguishing
+these changes requires both a probability model and an accurate likelihood
+calculation. We study stratified flow distributions (SFDs), which separate
+branch probability, the distribution of positions along a branch, and
+observation noise, while also allowing point masses and background density.
+For fixed component distributions, we characterize which grouped
+probabilities are identifiable and give their information bound. For noisy
+branches, a normalized finite-mixture approximation preserves branch totals
+during joint estimation; grid-refinement checks assess the remaining
+integration error. In 25 two-branch simulations, one branch's noise width
+doubled while its true share stayed at 40\%. Fixing the component
+distributions gave a mean estimated change of $-0.0959$; fitting shares,
+positions and widths together reduced it to $-0.0024$. Curved-branch
+experiments distinguish likelihood convergence from integration accuracy.
+In a single-cell prediction task, branch-versus-background odds added
+little beyond Gaussian-mixture memberships. The accompanying Python
+implementation and archived per-run results make the identification,
+estimation and numerical checks reproducible. Together, these checks
+explain when a fitted branch probability supports a population comparison
+and when model constraints or numerical resolution distort it.

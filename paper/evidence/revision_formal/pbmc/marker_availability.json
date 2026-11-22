@@ -1,0 +1,30 @@
+{
+  "T_NK_marker_proxy": [
+    "GNLY",
+    "IL7R",
+    "CD3E",
+    "CD3D",
+    "NKG7"
+  ],
+  "B_marker_proxy": [
+    "MS4A1",
+    "CD79B",
+    "CD79A"
+  ],
+  "myeloid_marker_proxy": [
+    "S100A9",
+    "FCGR3A",
+    "CD14",
+    "LST1",
+    "LYZ",
+    "CST3"
+  ],
+  "dendritic_marker_proxy": [
+    "FCER1A",
+    "HLA-DRA"
+  ],
+  "platelet_marker_proxy": [
+    "PF4",
+    "PPBP"
+  ]
+}

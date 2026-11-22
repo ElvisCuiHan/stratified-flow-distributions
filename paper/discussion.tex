@@ -1,0 +1,70 @@
+\section{Discussion}
+Estimating a branch probability involves three distinct questions: whether
+the observed law determines it, whether the observation model describes
+the data, and whether the likelihood is evaluated accurately. SFD makes
+these questions explicit by separating mass, occupancy and noise. For
+fixed kernels, a branch total is identified when it is unchanged along
+all likelihood-null directions. The duplicate-kernel study illustrates
+how such a total can be recovered even when individual weights cannot.
+
+The two-arm study addresses a different issue. Fixing a width that changes
+between populations produces a spurious mass change; joint fitting
+largely removes it under the specified Gaussian law. Under heavy-tailed
+noise, width estimates remain sensitive to the Gaussian kernel assumption.
+The curved-branch study further shows that meeting an optimizer's stopping
+rule does not establish integration accuracy. These results motivate
+checking kernel assumptions and grid resolution before interpreting a
+fitted mass contrast.
+
+For a comparison between populations, the branch correspondence and
+coordinate convention must first be specified. Occupancy and noise can
+then vary between groups while the branch-mass contrast remains the target.
+Its interpretation depends on the identification check; its numerical
+estimate should be checked under grid refinement. When geometry or noise
+parameters are estimated, their uncertainty belongs in the joint analysis.
+
+The geometry studies use a two-arm family and a training-estimated MST.
+Extending the inference to data-selected topology requires accounting for
+that selection. PBMC evaluates nonlinear
+features of two PCs in one collection. GMM memberships and flexible PC-only
+readouts outperform scalar SFD odds for the specified prediction task.
+Interpreting components as scientific
+states requires independently defined states and sampling units;
+transition rates additionally require time-ordered data and latent dynamics
+(Appendix~\ref{app:geometry}). The useful comparison is between changes in
+mass, occupancy and noise that can be checked against the fitted law.
+
+\section*{Statements and Declarations}
+\paragraph{Code availability.}
+The Python implementation, tests, per-repetition results, figure inputs,
+manuscript sources and reproduction instructions are available at
+\url{https://github.com/ElvisCuiHan/stratified-flow-distributions}.
+The original software is released under the MIT license. Verification of
+archived results, figure regeneration and new model fitting are separate
+commands; full experiments are run only when explicitly requested.
+
+\paragraph{Data availability.}
+Synthetic-data generators and the numerical results underlying the figures
+and tables are included in the code repository. PBMC3k raw data
+are available from 10x Genomics \citep{tenxgenomics2016pbmc3k};
+Appendix~\ref{app:experiments} specifies preprocessing and analysis settings.
+
+\paragraph{Figure sources.}
+Figure~\ref{fig:elvis-example} reconstructs a pose from a supplied Elvis
+Presley photograph; the photograph itself is not reproduced.
+Figures~\ref{fig:density-examples}b and \ref{fig:face-example} use a
+Doraemon-inspired synthetic geometry. Third-party rights in these elements
+are excluded from the authors' license grant, as recorded in the
+supplementary source notices.
+
+\paragraph{Funding.}
+This research did not receive any specific grant from funding agencies in
+the public, commercial, or not-for-profit sectors.
+
+\paragraph{Competing interests.}
+The authors declare no competing interests relevant to this work.
+
+\paragraph{AI-assisted work.}
+The authors used ChatGPT and Codex for manuscript drafting and editing,
+code development, and numerical checks. The authors are responsible for
+the scientific content and its verification.

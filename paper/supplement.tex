@@ -2,42 +2,150 @@
 \label{app:proof}
 The result in Proposition~\ref{prop:identification} holds for arbitrary normalized
 nonnegative kernels under a fixed reference measure, including mixed measures.
-It is conditional on their scientific grouping and on an interior weight.
+The kernels and their branch assignments are fixed, and all mixture weights
+are positive. The proof first identifies density-preserving changes in
+weights, then projects influence functions onto the score space to obtain
+the variance bound.
 
-If $p_w=p_{w'}$, then $v=w-w'\in\mathcal V_0$. Orthogonality of $\zeta$ therefore
-makes $T_\zeta(w)=T_\zeta(w')$. Conversely, if $\zeta^\top v\ne0$ for some
-$v\in\mathcal V_0$, every interior $w$ admits a sufficiently small nonzero
-$t$ such that $w+tv$ stays in the simplex interior. Its density is unchanged,
-but its target changes by $t\zeta^\top v$. This proves both directions.
+\paragraph{Free coordinates.}
+Eliminate $w_K=1-\sum_{j<K}w_j$. For $j<K$, the score and target-gradient
+entries are
+\begin{equation}
+ U_j(x)=\frac{f_j(x)-f_K(x)}{p_{\vweight}(x)},\qquad
+ I_{\vweight}=\E_{\vweight}\{U(X)U(X)^\top\},\qquad
+ \beta_{\vtarget,j}=\zeta_j-\zeta_K.
+ \label{eq:information}
+\end{equation}
+Here $U=(U_1,\ldots,U_{K-1})^\top$ and
+$\vbeta_{\vtarget}=(\beta_{\vtarget,1},\ldots,\beta_{\vtarget,K-1})^\top$
+lie in $\R^{K-1}$, and $I_{\vweight}$ is a $(K-1)\times(K-1)$ matrix.
+Set $U=0$ where $p_{\vweight}=0$; this does not affect expectations under
+$p_{\vweight}$.
 
-For positive $w$, $f_j/p_w\le 1/w_j$ on the density support. Each score
-component in (\ref{eq:information}) is therefore square integrable. For
-$a\in\R^{K-1}$, $a^\top I_wa=0$ exactly when
-$\sum_{j<K}a_j(f_j-f_K)=0$ almost everywhere. Its corresponding full null
-direction is $(a_1,\ldots,a_{K-1},-\sum_{j<K}a_j)$. The target annihilates this
-null space exactly when $\beta_\zeta$ belongs to the range of $I_w$.
-When it does, $\phi_* =\beta_\zeta^\top I_w^+U$ is centered and satisfies
-$\E_w(\phi_*U)=\beta_\zeta$. Any other centered square-integrable $\phi$ with
-the same covariance has $\phi-\phi_*$ orthogonal to the score span. Hence
-$\E_w(\phi^2)=\E_w(\phi_*^2)+\E_w\{(\phi-\phi_*)^2\}$, giving the bound.
-This is an influence-function variance bound, not a claim that a particular
-adaptive estimator attains it. Its sample-mean asymptotic variance factor is
-conditional on fixed kernels; nuisance estimation is not covered.
+\paragraph{Identification and the information bound.}
+\begin{proof}[Proof of Proposition~\ref{prop:identification}]
+For interior weights, equality of densities is equivalent to a null direction:
+\[
+ p_{\vweight}=p_{\vweight'}\quad\nu\text{-a.e.}
+ \ \Longleftrightarrow\ \vweight-\vweight'\in\mathcal V_0,
+ \qquad
+ T_\vtarget(\vweight)-T_\vtarget(\vweight')
+       =\vtarget^\top(\vweight-\vweight').
+\]
+Thus $\vtarget\perp\mathcal V_0$ is sufficient. For necessity, any
+$v\in\mathcal V_0$ admits a sufficiently small nonzero $t$ with
+$\vweight+tv$ interior, and
+\[
+ p_{\vweight+tv}=p_{\vweight},\qquad
+ T_\vtarget(\vweight+tv)-T_\vtarget(\vweight)=t\vtarget^\top v.
+\]
+Identification forces the last expression to vanish for every $v$.
+
+On $\{p_{\vweight}>0\}$,
+$|U_j|\le w_j^{-1}+w_K^{-1}$, so $U\in L^2(P_{\vweight})$ and
+$\E_{\vweight}U=0$. For $a\in\R^{K-1}$ put
+$v(a)=(a_1,\ldots,a_{K-1},-\sum_{j<K}a_j)^\top$. Then
+\begin{align*}
+ a^\top I_{\vweight}a
+ &=\int_{\{p_{\vweight}>0\}}
+   \frac{\{\sum_{j<K}a_j(f_j-f_K)\}^2}{p_{\vweight}}\,d\nu,\\
+ a\in\ker I_{\vweight}
+ &\Longleftrightarrow v(a)\in\mathcal V_0,\qquad
+ \vbeta_{\vtarget}^\top a=\vtarget^\top v(a).
+\end{align*}
+Outside the density support all $f_j$ vanish $\nu$-almost everywhere.
+Since $I_{\vweight}$ is symmetric,
+\[
+ \vtarget\perp\mathcal V_0
+ \ \Longleftrightarrow\
+ \vbeta_{\vtarget}\perp\ker I_{\vweight}
+ \ \Longleftrightarrow\
+ \vbeta_{\vtarget}\in\operatorname{range}(I_{\vweight}).
+\]
+For such a target, define
+$\phi_* =\vbeta_{\vtarget}^\top I_{\vweight}^+U$. The pseudoinverse identities give
+\begin{align*}
+ \E_{\vweight}\phi_*&=0,&
+ \E_{\vweight}(U\phi_*)&=I_{\vweight}I_{\vweight}^+\vbeta_{\vtarget}
+      =\vbeta_{\vtarget},\\
+ \E_{\vweight}(\phi_*^2)
+ &=\vbeta_{\vtarget}^\top I_{\vweight}^+\vbeta_{\vtarget}.&&
+\end{align*}
+For any admissible $\phi$, $\E_{\vweight}\{U(\phi-\phi_*)\}=0$; hence
+\[
+ \E_{\vweight}(\phi^2)
+ =\vbeta_{\vtarget}^\top I_{\vweight}^+\vbeta_{\vtarget}
+   +\E_{\vweight}\{(\phi-\phi_*)^2\}
+ \ge\vbeta_{\vtarget}^\top I_{\vweight}^+\vbeta_{\vtarget}.
+\]
+\end{proof}
+The bound conditions on fixed kernels and grouping. Attainment by an
+estimator with fitted kernels requires a separate nuisance-parameter analysis.
 
 \paragraph{Penalized uniqueness and likelihood identification.}
-For $\tau>0$ and every $r_j>0$, consider
+For penalty strength $\tau>0$ and fixed positive pseudocount weights
+$r_j>0$, consider the penalized objective
 \[
- L_n(w)=\sum_i\log\{\textstyle\sum_jw_jf_j(x_i)\}
+ L_n(\vweight)=\sum_i\log\{\textstyle\sum_jw_jf_j(x_i)\}
                    +\tau\sum_j r_j\log w_j.
 \]
 Assume all kernel values at observed points are finite, and each point has
-positive density under some kernel. The prior
-term forces the objective to minus infinity at the boundary; its Hessian adds
-strictly positive curvature to the negative log likelihood. There is a unique
-interior penalized maximizer, even for duplicate kernels. This optimization
-fact does not alter the likelihood null space or establish branch-mass
-identification. An empirical SVD can diagnose numerical rank for chosen
-evaluation points, but it cannot prove population identification.
+positive density under some kernel. For every nonzero tangent vector
+$v\in\R^K$ with $\mathbf 1^\top v=0$,
+\[
+ D^2L_n(\vweight)[v,v]
+ =-\sum_i\frac{\{\sum_jv_jf_j(x_i)\}^2}{p_{\vweight}(x_i)^2}
+   -\tau\sum_j\frac{r_jv_j^2}{w_j^2}<0.
+\]
+Moreover, $L_n(\vweight)\to-\infty$ as any $w_j\downarrow0$.
+Existence and strict concavity therefore give a unique interior maximizer,
+even for duplicate kernels. The penalty leaves
+the likelihood null space unchanged. An empirical SVD assesses rank at
+chosen evaluation points; population identification depends on equality of
+the component functions almost everywhere.
+
+\subsection{A Worked Identification Diagnostic}
+\label{app:worked-identification}
+Let $\varphi$ denote the standard normal density on $\R$, and fix
+$f_1=f_2=\varphi$ and $f_3(x)=\varphi(x-3)$. For interior weights,
+\[
+ p_{\vweight}(x)=(w_1+w_2)\varphi(x)+w_3\varphi(x-3),\qquad
+ \mathcal V_0=\operatorname{span}\{(1,-1,0)^\top\}.
+\]
+Indeed, the two distinct Gaussian densities are linearly independent.
+The entire path
+\[
+ \vweight(t)=(w_1+t,w_2-t,w_3)^\top,\quad -w_1<t<w_2,
+ \qquad p_{\vweight(t)}=p_{\vweight}
+\]
+has the same likelihood for every sample. Grouping nodes $\{1,2\}$ gives
+the identified mass $w_1+w_2$, since $(1,1,0)^\top\perp\mathcal V_0$.
+Grouping $\{1,3\}$ instead gives $w_1+w_3$, which changes by $t$ along
+the same path. A penalty can select one point on the path without making
+the latter target identifiable.
+
+For a near-duplicate pair, set $f_{1,\delta}(x)=\varphi(x+\delta/2)$,
+$f_{2,\delta}(x)=\varphi(x-\delta/2)$ and retain $f_3$. Write
+$p_\delta=\sum_jw_jf_{j,\delta}$, with $f_{3,\delta}=f_3$ and fixed
+positive weights. Information along $v=(1,-1,0)^\top$ satisfies
+\[
+ \mathcal I_\delta(v)=\int
+ \frac{(f_{1,\delta}-f_{2,\delta})^2}{p_\delta}\,dx
+ \le\frac{1}{\min(w_1,w_2)}
+      \int|f_{1,\delta}-f_{2,\delta}|\,dx
+ \longrightarrow0\quad(\delta\to0).
+\]
+The inequality follows from
+$p_\delta\ge\min(w_1,w_2)(f_{1,\delta}+f_{2,\delta})$; Gaussian
+translation is continuous in $L^1$. For $0<|\delta|<1$ the three
+Gaussian means are distinct, so their weights are identified, yet the
+information for separating the first two weights vanishes in the limit.
+This distinguishes exact nonidentification from weak identification.
+In a numerical diagnostic, inspect both the information spectrum and
+the projection of the target gradient onto small-eigenvalue directions.
+An empirical rank tolerance alone is not a population identification test.
+This example holds kernels fixed; learned geometry introduces additional
+parameter directions.
 
 \section{Geometry, Coordinates, and a Temporal Extension}
 \label{app:geometry}
@@ -50,7 +158,10 @@ For an increasing $C^1$ diffeomorphism $s=\varphi(u)$, put
  \widetilde h_b(u)=h_b\{\varphi(u)\}\varphi'(u),\qquad
  \widetilde K_b(\cdot\mid u)=K_b\{\cdot\mid\varphi(u)\}.
 \]
-Substitution in the branch integral leaves its probability law unchanged.
+Writing $P_b$ and $\widetilde P_b$ for the original and transported branch laws,
+\[
+ \widetilde P_b=P_b,\qquad \pi_b\widetilde P_b=\pi_bP_b.
+\]
 For an exact branch, the chain rule gives
 \[
  \frac{\widetilde h_b(u)}{\|\dot{\widetilde\gamma}_b(u)\|}
@@ -62,18 +173,35 @@ is
  u_b(s)=\frac{\int_0^s\|\dot\gamma_b(v)\|\,dv}
                   {\int_0^1\|\dot\gamma_b(v)\|\,dv}.
 \]
-The distribution of $u_b(S)$ is invariant to the coordinate transport above
-when branch origin and orientation agree. Shared branch correspondence is
-still needed for a comparison across groups. In contrast, the transformed
-coordinate mean is
-$\int_0^1\varphi^{-1}(s)h_b(s)\,ds$ and need not equal the original mean.
+Let $\widetilde u_b$ be the same arc-length construction for
+$\widetilde\gamma_b$, and let $\widetilde S$ have density $\widetilde h_b$.
+Then, with a shared origin and orientation,
+\[
+ \widetilde u_b(\widetilde S)\stackrel{d}{=}u_b(S),\qquad
+ \E\widetilde S=\int_0^1\varphi^{-1}(s)h_b(s)\,ds.
+\]
+The latter need not equal $\E S$. Comparing groups also requires a shared
+branch correspondence.
 \end{proposition}
 \begin{proof}
-Substitute $s=\varphi(u)$ in the branch integral and coordinate mean.
-The chain rule gives
-$\|\dot{\widetilde\gamma}_b(u)\|
-=\|\dot\gamma_b\{\varphi(u)\}\|\varphi'(u)$, proving both the intrinsic
-density and normalized arc-length identities.
+For measurable $A$, change variables $s=\varphi(u)$:
+\[
+ \widetilde P_b(A)
+ =\int_0^1h_b\{\varphi(u)\}K_b\{A\mid\varphi(u)\}\varphi'(u)\,du
+ =\int_0^1h_b(s)K_b(A\mid s)\,ds=P_b(A).
+\]
+The same substitution and the chain rule give
+\begin{align*}
+ \|\dot{\widetilde\gamma}_b(u)\|
+ &=\|\dot\gamma_b\{\varphi(u)\}\|\varphi'(u),\\
+ \widetilde u_b(u)
+ &=\frac{\int_0^{\varphi(u)}\|\dot\gamma_b(s)\|\,ds}
+         {\int_0^1\|\dot\gamma_b(s)\|\,ds}=u_b\{\varphi(u)\},\\
+ \E\widetilde S
+ &=\int_0^1u\widetilde h_b(u)\,du
+   =\int_0^1\varphi^{-1}(s)h_b(s)\,ds.
+\end{align*}
+Since $\varphi(\widetilde S)\stackrel d=S$, the arc-length laws agree.
 \end{proof}
 For a full-rank counterexample, take $\gamma(s)=(s,0)$, $h(s)=1$ and
 $K(dx\mid s)=\Normal(dx;(s,0),\sigma^2I_2)$, with $\sigma>0$.
@@ -96,8 +224,8 @@ A finite collection of curve edges and declared vertices can be organized
 as a metric graph, allowing endpoints, junctions, and cycles. This describes
 the latent representation. A positive-mass full-rank Gaussian component has
 support throughout $\R^d$, so the topology of a noisy observed distribution
-differs from the connectivity of its centerlines. The formulation here uses
-declared structure and does not provide a topology-recovery theorem.
+differs from the connectivity of its centerlines. Here the graph structure
+is specified; estimating its connectivity is a separate problem.
 
 The tangent-normal covariance in Equation~\ref{eq:frame} is Euclidean.
 The locally adaptive normal distribution (LAND) instead uses a learned
@@ -110,8 +238,12 @@ reference measure as the other components.
 \FloatBarrier
 
 \subsection{A Temporal Extension}
+A static SFD describes where observations occur, not how they move.
 A possible temporal model would couple the observation kernels to a process
-on an oriented metric graph. An edge occupancy density $\rho_b(s,t)$ could
+on an oriented metric graph. At time $t\ge0$, let $\rho_b(s,t)$ be the
+unnormalized edge density, whose integral is the edge's probability mass.
+With probability current $j_b(s,t)$, coordinate drift $v_b(s,t)$ and
+diffusivity $D_b(s,t)>0$, it could
 satisfy
 \[
  \partial_t\rho_b=-\partial_s j_b,\qquad
@@ -123,11 +255,11 @@ generator and vertex-boundary constructions \citep{kostrykin2012brownian}.
 Estimating drift, diffusion, or passage times would require time-ordered
 trajectories, sampling intervals, trajectory identifiers, and a treatment of
 sampling bias. Static occupancy alone does not identify those quantities.
-This is an extension of the observation model, not a fitted result in this paper.
 
 \FloatBarrier
 
 \input{visual_examples.tex}
+\FloatBarrier
 
 \input{theory_calculus.tex}
 \input{theory_inference.tex}
@@ -136,10 +268,49 @@ This is an extension of the observation model, not a fitted result in this paper
 
 \section{Experiment Details}
 \label{app:experiments}
-The following settings define the four studies in Section~\ref{sec:experiments}.
+The following settings define the studies in Section~\ref{sec:experiments}.
 Numerical summaries use all recorded repetitions and retain the convergence
 status of every selected fit. The supplementary tables report the full
 prespecified density and marker controls.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Implemented estimators. The entries distinguish finite-grid
+weight fitting, analytic joint likelihoods and the PBMC heuristic.
+Initialization and stopping settings are specified below.}
+\label{tab:estimators}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+Study & Supplied / estimated & Evaluation and updates & Applicable statement \\
+\midrule
+Known skeleton & Generating geometry, occupancy and noise supplied;
+component masses fitted. & 64-node midpoint densities; weight-only EM
+with clipping and renormalization. & Concave fixed-kernel likelihood;
+the stopping rule checks weights, not stationarity. \\
+Two arms & Origin, directions, coordinate scale, tangent noise and residual
+supplied; masses, locations and widths fitted. & Analytic convolution;
+bounded L-BFGS-B. Ablations fit masses only. & Regular inference under
+Theorem~\ref{thm:regular-finite-sfd}; not a joint-quadrature validation. \\
+Geometry / noise & Same family; directions supplied, rotated or fitted.
+All other fitted blocks as above. & Analytic convolution; three-start
+L-BFGS-B, selecting the best finite objective. & Full-chart information;
+misspecified fits target a pseudo-true law. \\
+PBMC & Training-fitted MST fixed; length occupancy fixed; total tube mass,
+width and Gaussian residual fitted. & 12 Gauss--Legendre nodes per edge;
+responsibility and distance-based updates. & Prediction diagnostic;
+neither GEM monotonicity nor joint stationarity is certified. \\
+Grouped identification & Three Gaussian kernels fixed; three weights fitted.
+& Four-start constrained SLSQP; separate fixed-prior Newton fits.
+& Proposition~\ref{prop:identification}; boundary and numerical-range checks
+precede regular intervals. \\
+Curved branch & Curve and residual supplied; mass, occupancy and width
+fitted. & Normalized Gauss--Legendre likelihood; three-start L-BFGS-B.
+& Projected-score and independent integration diagnostics;
+not a block-GEM implementation. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Known-skeleton weight diagnostic.}
 The five generating laws and component families are fixed before fitting.
@@ -151,8 +322,14 @@ observations; GMM sizes are $2,4,8,16,32$, with maximum 80 iterations,
 tolerance $10^{-5}$ and covariance regularization $10^{-5}$.
 The base seed is 20260623, with repetition offset $10000$ and
 zero-based scenario offset $101$. The archived per-run and summary tables
-retain every method, convergence status and recovery result. This experiment
-does not estimate the skeleton, tube width or latent-coordinate error.
+retain every method, convergence status and recovery result. Geometry,
+tube widths and coordinate laws remain fixed at their generating values.
+Weights start uniformly; each update clips posterior mean weights at
+$10^{-12}$ and renormalizes. The underlying unclipped update is EM for
+the finite-grid likelihood. The oracle uses the true component masses
+with that same grid, while samples use continuous coordinates. Thus the
+recorded scores are resolution-specific, not certified continuous-integral
+scores.
 
 \paragraph{Two-arm study.}
 The location $\mu_b^{\mathrm{loc}}$ is a truncated-normal parameter, not the
@@ -161,10 +338,15 @@ at scale $0.16$ on $[0,1]$, giving a generating mean contrast of about $0.189$.
 Longitudinal convolution with tangent Gaussian noise has a closed form.
 The direct optimizer is L-BFGS-B with maxiter 300, ftol $10^{-10}$, gtol
 $10^{-6}$, maxls 40, mass-logit bounds $[-5,5]$, location bounds $[0.1,0.9]$,
-and width bounds $[0.025,0.3]$. Every method and repetition is retained below;
-the oracle row is a generating-density reference, not a fitted competitor.
+and width bounds $[0.025,0.3]$. The tables summarize all repetitions of every
+method; the oracle row evaluates the generating density.
 The archived score rows also retain the observable $\Pbb(X_2>0)$ comparison
 and all convergence flags, including GMM iteration limits.
+Three starts have masses $(0.4,0.4,0.2)$, location pairs
+$(0.5,0.5)$, $(0.35,0.65)$, $(0.65,0.35)$, and respective width pairs
+$(0.08,0.08)$, $(0.12,0.12)$, $(0.12,0.12)$. The best finite training
+objective selects the result. Kernel-fixed ablations replace the location
+and width starts by their supplied values. No likelihood penalty is used.
 
 \paragraph{Geometry and noise study.}
 The learned directions are bounded to $[5,75]$ and $[-75,-5]$ degrees. Three
@@ -177,7 +359,10 @@ deterministic 80/20 inner split, then refits on all training rows. The outer
 test set is never used for selection.
 
 \paragraph{PBMC prediction diagnostic.}
-The analysis uses the public 10x PBMC3k filtered count matrix. Filtering keeps
+The analysis uses the public 10x PBMC3k filtered count matrix. Here
+log-CP10k denotes $\log(1+x)$ after library-size normalization to
+10,000 counts per cell, with library sizes computed from nonmarker genes.
+Filtering keeps
 genes detected in at least three
 training cells, and selects the 1000 largest training log-CP10k variances,
 breaking ties by gene index. Training means and SDs scale the data, values
@@ -188,15 +373,61 @@ positive when the B-marker mean log-CP10k is at least $0.5$ and strictly
 exceeds each competing marker-group mean. This fixed rule precedes the
 repeated analysis.
 
-The MST model uses 24 landmarks and 12 quadrature nodes with the archived
-width/residual heuristic. Its small-mass-change stopping rule is not a joint
-objective certificate. All density controls and readouts share the outer
+The marker groups are T/NK: CD3D, CD3E, IL7R, NKG7, GNLY;
+B: MS4A1, CD79A, CD79B; myeloid: LYZ, S100A9, CST3, CD14, FCGR3A, LST1;
+dendritic: FCER1A, HLA-DRA; and platelet: PPBP, PF4.
+Outer splits use seed $20261020+10000r$ for zero-based repetition $r$;
+the inner readout split uses this seed plus $500$.
+
+The MST uses 24 training landmarks: a seeded random first cell (outer seed
+plus $17$), then the cell farthest from the selected set at each step.
+Euclidean edge lengths determine the minimum spanning tree; positive-length
+edges are retained. If no edge survives, successive cells ordered by the
+first PC give a fallback graph. Geometry remains fixed during fitting.
+For edge $e$ with endpoints $a_e,b_e$ and length $L_e=\|b_e-a_e\|$, let
+$L=\sum_eL_e$. The normalized tube density is
+\[
+ g_T(x;\sigma)=\sum_e\frac{L_e}{L}\sum_{m=1}^{12}v_m
+ \phi_2\{x;a_e+u_m(b_e-a_e),\sigma^2I_2\},
+ \qquad \sum_m v_m=1,
+\]
+where $(u_m,v_m)$ are Gauss--Legendre nodes and weights mapped to $[0,1]$.
+This fixes occupancy to uniform arc length over the whole graph; edge
+masses are proportional to length, not independently estimated.
+Let $d_i$ be the distance from training cell $x_i$ to its nearest segment,
+and $\sigma_{\min}=\max(10^{-3},\tfrac12\operatorname{median}_i d_i^{\rm NN})$,
+where $d_i^{\rm NN}$ is the nearest-other-cell distance. Initialization uses
+\[
+ \pi_T=0.85,\quad\pi_R=0.15,\quad
+ \sigma=\max\{\sigma_{\min},(n^{-1}\sum_i d_i^2)^{1/2}\},
+\]
+and a residual Gaussian with sample mean and unbiased sample covariance
+plus $10^{-5}I_2$.
+
+At each step let $r_i$ be posterior tube probability and $q_i=1-r_i$.
+The updates are
+\begin{align*}
+ a_T&=\max(n^{-1}\sum_i r_i,10^{-4}),\qquad
+ a_R=\max(n^{-1}\sum_i q_i,10^{-4}),\\
+ (\pi_T,\pi_R)&=\frac{(a_T,a_R)}{a_T+a_R},\\
+ \sigma^+&=\max\!\left\{\sigma_{\min},
+          \left(\frac{\sum_i r_i d_i^2}{\sum_i r_i}\right)^{1/2}\right\},\qquad
+ \mu_R^+=\frac{\sum_iq_ix_i}{\sum_iq_i},\\
+ \Sigma_R^+&=\frac{\sum_iq_i(x_i-\mu_R^+)(x_i-\mu_R^+)^\top}
+                  {\sum_iq_i}+10^{-5}I_2.
+\end{align*}
+The width is unchanged if $\sum_i r_i\le10^{-12}$; if
+$\sum_iq_i\le10^{-12}$, the residual falls back to its initial sample
+moments. Iteration stops when the maximum mass change is below $10^{-6}$,
+or at 200 iterations. The distance-based width update is not a maximizer
+of the quadrature surrogate, and the stopping rule is not a joint
+objective certificate. No explicit penalty or upper width bound is used.
+All density controls and readouts share the outer
 train/test representation. Logistic predictors select inverse L2 penalty
 from $\{0.01,0.1,1,10\}$ on the same stratified 75/25 inner training split,
 then refit all outer training cells. Dropping the eighth GMM posterior
-coordinate removes exact simplex redundancy. The two-coordinate density and
-marker readouts concern cell-level prediction within one collection;
-independent-donor and externally annotated validation are separate tasks.
+coordinate removes exact simplex redundancy. The analysis evaluates
+cell-level prediction of the marker proxy within one collection.
 
 \section{Parameter Intervals for the Saved Fits}
 \label{app:intervals}
@@ -208,16 +439,23 @@ two angles when active. The origin, coordinate/tangent scales, residual law,
 and two-arm family remain supplied. No fit is repeated, and no test
 observations enter the interval calculation.
 
-Let $H=\left.\nabla_\theta^2\{-\ell_n(\theta)/n\}\right|_{\theta=\hat\theta}$
-and $U_i=\left.\nabla_\theta\log p_\theta(X_i)\right|_{\theta=\hat\theta}$.
-With $J=n^{-1}\sum_i U_iU_i^\top$, the two covariance estimates are
+Let $\hat\vtheta$ denote the saved fitted parameter vector, of dimension
+$p=6$ or $8$. Define its observed average information
+$H=\left.\nabla_\vtheta^2\{-\ell_n(\vtheta)/n\}\right|_{\vtheta=\hat\vtheta}$
+and $U_i=\left.\nabla_\vtheta\log p_\vtheta(X_i)\right|_{\vtheta=\hat\vtheta}$.
+Here $U_i\in\R^p$ is an individual fitted score. With the empirical score
+second-moment matrix $J=n^{-1}\sum_i U_iU_i^\top$, the two parameter
+covariance estimates are
 \[
  \widehat V_{\mathrm{info}}=H^{-1}/n,\qquad
  \widehat V_{\mathrm{sand}}=H^{-1}JH^{-\top}/n.
 \]
 The inverse uses the complete fitted chart; estimated angles are not held
 fixed. For a target $\psi$, the delta-method variance is
-$\dot\psi(\hat\theta)\widehat V\dot\psi(\hat\theta)^\top$.
+$\dot\psi(\hat\vtheta)\widehat V\dot\psi(\hat\vtheta)^\top$.
+Here $\widehat V$ denotes either displayed covariance estimate and
+$\dot\psi$ is the row gradient for a scalar target. In the two-arm
+model, $+$ labels the upper branch, so $\sigma_+$ is its transverse SD.
 The mass gradient uses the softmax row. The truncated-coordinate-mean
 derivative with respect to its normal location is
 $\operatorname{Var}(S\mid Z=+)/0.16^2$; the SD derivative with respect to
@@ -226,15 +464,16 @@ variances. Intervals are untransformed normal Wald intervals without clipping.
 The three contrasts within a repetition share the reference fit.
 
 \paragraph{Numerical checks.}
-The original 300 training arrays regenerate identically. Source-version,
-saved-objective and target checks precede inference. Central differences of
+The 300 training arrays are reconstructed exactly, and the saved objectives
+and target values are verified before inference. Central differences of
 the average-loss gradient use relative steps $10^{-4}$, $5\times10^{-5}$,
 and $2.5\times10^{-5}$. Relative Hessian changes and asymmetry must be at
 most $5\times10^{-5}$; the information eigenvalues must exceed $10^{-8}$
 and the condition number must be below $10^8$ in the stated chart. Fit and
 perturbed parameters remain interior, and maximum average-score magnitude
-must be at most $10^{-4}$. No ridge or pseudoinverse repairs a failed matrix.
-All 900 saved fits pass these gates.
+must be at most $10^{-4}$. All 900 saved fits satisfy these criteria;
+their information matrices are inverted without ridge or pseudoinverse
+adjustments.
 
 An independent audit constructs scalar-likelihood Hessians using relative
 steps $4\times10^{-4}$ and $2\times10^{-4}$ with Richardson cancellation.
@@ -245,8 +484,9 @@ calculation under mixed relative/absolute tolerance $5\times10^{-5}$ and
 $10^{-9}$. Coverage, contrast variances and every summary cell are
 independently recounted. The complete record retains
 \GeoIntervalCount{} group/contrast intervals and \GeoSummaryCount{} summary
-cells, each with 25 repetitions and zero invalid fits. Intervals from the
-same fit or shared reference are not pooled as independent trials.
+cells, each with 25 repetitions and zero invalid fits. Counts are computed
+separately for each target, preserving the dependence induced by a shared fit
+or reference group.
 
 \paragraph{Interpretation.}
 Coverage refers to the generating targets, including under rotated geometry
@@ -289,12 +529,14 @@ is transverse spread. Cross-effects remain in the accompanying complete data.}
 \input{tables/geometry_intervals.tex}
 \end{table}
 
+\begin{samepage}
 \paragraph{Fixed directions in the original mechanism study.}
 A separate post-hoc calculation uses all 100 joint fits from the earlier
 mechanism study. Its complete six-parameter covariance gives 300 group-target
 and 225 contrast-target intervals with no invalid fits. Table~\ref{tab:fixed-intervals}
 retains all 21 summary cells. These are different saved fits from those in
 the geometry/noise study; their repetitions are not pooled.
+\end{samepage}
 
 \begin{table}[tbp]
 \centering
@@ -315,14 +557,30 @@ reference group. None of these rows describes learned-direction uncertainty.}
 Every cell below is mean (Monte Carlo SE) over 25 runs. Density scores are
 in nats per observation; higher is better. Marker log loss is lower-is-better.
 PBMC differences are paired within split, and their SEs describe split
-variability in this one collection. No independent-subject uncertainty is
-estimated. Simulation score tables retain the same observations per method;
+variability within this one collection. Simulation score tables use the
+same observations per method;
 the supplied structural information differs between the SFD ablations and
 generic density controls as described in the main text.
 
 \begingroup
 \let\paragraph\subsubsection
+\begingroup
+\setlength{\tabcolsep}{2.5pt}
 \input{evidence_tables.tex}
 \endgroup
+\endgroup
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/pbmc_inductive_validation.pdf}
+\caption{Earlier PBMC density and readout diagnostic. Bars are
+$\pm1.96$ split Monte Carlo SEs over 25 overlapping cell splits.
+Representation fitting uses outer training cells; the fully nested
+comparison is in Figure~\ref{fig:revision-pbmc}.}
+\label{fig:pbmc}
+\end{figure}
+
+\input{revision_details.tex}
 
 \input{external_density_controls.tex}
+\clearpage
+\input{notation.tex}

@@ -5,15 +5,19 @@ title: "Stratified Flow Distributions"
 authors:
   - family-names: Cui
     given-names: Elvis Han
-version: 0.1.0
-date-released: 2026-10-26
+  - family-names: Pan
+    given-names: Yuhan Evelyn
+version: 0.2.0
+date-released: 2026-11-22
 url: "https://github.com/ElvisCuiHan/stratified-flow-distributions"
 license: MIT
 preferred-citation:
   type: unpublished
-  title: "Stratified Flow Distributions: Branch Mass, Occupancy, and Noise"
+  title: "Stratified Flow Distributions: Branch Probabilities and Likelihood Computation"
   authors:
     - family-names: Cui
       given-names: Elvis Han
+    - family-names: Pan
+      given-names: Yuhan Evelyn
   year: 2026
   url: "https://github.com/ElvisCuiHan/stratified-flow-distributions"

@@ -1,12 +1,12 @@
 Manuscript license and exclusions
 
-Elvis Han Cui authorizes the author-authored manuscript text and original
+The authors release their author-owned manuscript text and original
 scientific material under Creative Commons Attribution 4.0 International:
 https://creativecommons.org/licenses/by/4.0/
 
 This grant does not cover third-party rights in:
 - Figure 1 and figures/elvis_sfd_four_panel.pdf: photo-derived Elvis pose;
-- Figure 5b within figures/specified_density_surfaces.pdf: Doraemon-inspired
+- Figure 2b within figures/specified_density_surfaces.pdf: Doraemon-inspired
   recognizable-character geometry;
 - figures/face_example_3d.pdf: the additional Doraemon-inspired example.
 

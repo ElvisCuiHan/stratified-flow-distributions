@@ -1,0 +1,63 @@
+{
+  "identification_n400": {
+    "manifest_files": 835,
+    "fits": 5600,
+    "datasets": 800,
+    "stationary": 5596,
+    "mle_boundary": 816,
+    "target_rows": 2400,
+    "available_intervals": 1388
+  },
+  "identification_n1600": {
+    "manifest_files": 835,
+    "fits": 5600,
+    "datasets": 800,
+    "stationary": 5596,
+    "mle_boundary": 476,
+    "target_rows": 2400,
+    "available_intervals": 1643
+  },
+  "curved": {
+    "manifest_files": 336,
+    "fits": 750,
+    "selected": 250,
+    "stationary": 750,
+    "boundary": 0,
+    "reference_log_disagreement": 9.903189379656396e-14,
+    "fine_vs_adaptive_log_error": 7.576161920042068e-13,
+    "grid_error": {
+      "12": 2.479377832159607,
+      "24": 0.7249476219607461,
+      "48": 0.0183657390977034,
+      "96": 5.603663189024388e-08,
+      "192": 1.4930279235159105e-12
+    }
+  },
+  "pbmc": {
+    "manifest_files": 390,
+    "readouts": 175,
+    "candidates": 700,
+    "predictions": 94500,
+    "saved_density_and_classifier_replays": "passed",
+    "mean_log_loss": {
+      "PCs": 0.25251101108328394,
+      "PCs+RBF": 0.15352761677439447,
+      "PCs+boosting": 0.15975866086044413,
+      "PCs+density": 0.25087514125714194,
+      "PCs+density+GMM": 0.15401846696969818,
+      "PCs+density+GMM+SFD": 0.1534826680823604,
+      "PCs+density+SFD": 0.20341689419382847
+    },
+    "mean_delta_vs_gmm": {
+      "PCs": 0.09849254411358567,
+      "PCs+RBF": -0.0004908501953037278,
+      "PCs+boosting": 0.005740193890745931,
+      "PCs+density": 0.09685667428744368,
+      "PCs+density+GMM": 0.0,
+      "PCs+density+GMM+SFD": -0.0005357988873377602,
+      "PCs+density+SFD": 0.04939842722413025
+    }
+  },
+  "unique_identification_seeds": 1600,
+  "status": "passed"
+}

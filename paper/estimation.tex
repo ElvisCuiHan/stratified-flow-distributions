@@ -1,0 +1,130 @@
+\section{Likelihood Estimation on a Supplied Skeleton}
+\label{sec:learning}
+For a noisy branch, we approximate its density by a weighted sum over
+positions on the branch. We use \emph{normalized quadrature}: the
+weights for these positions sum to one within each branch. This
+calculation applies when the branch kernels have jointly measurable
+densities $k_b(x\mid s)$ relative to one parameter-independent reference
+$\nu$, as for full-rank Gaussian tubes.
+Exact continuous branches instead use their intrinsic densities
+(Equation~\ref{eq:intrinsic}) converted to the common reference as in
+Appendix~\ref{app:calculus}; they are not replaced by point nodes in
+Algorithm~\ref{alg:grid}. Such a replacement is atomic and need not
+approximate the exact-branch likelihood
+(Appendix~\ref{app:exact-grid}). Fixed point-mass components can be
+retained analytically with their common-reference densities.
+
+Let $x_1,\ldots,x_n$ be the $n$ observed realizations, with observation
+index $i=1,\ldots,n$. On branch $b$, use $M_b$ coordinate nodes
+$s_{bm}$ with positive integration weights $w_{bm}$,
+$m=1,\ldots,M_b$. Relative to a common reference dominating the retained
+node and component laws, let $k_b(x\mid s_{bm})$ be the density of
+$K_b(\cdot\mid s_{bm})$. Write $\eta_b$ for the parameter block of $h_b$.
+The branch normalizer, node probabilities and finite-grid density are
+\begin{equation}
+ \begin{aligned}
+ C_b(\eta_b)&=\sum_mw_{bm}h_b(s_{bm};\eta_b),\qquad
+ \kappa_{bm}(\eta_b)=\frac{w_{bm}h_b(s_{bm};\eta_b)}{C_b(\eta_b)},\\
+ g_b^{\mathrm{grid}}(x)&=\sum_m\kappa_{bm}k_b(x\mid s_{bm}).
+ \end{aligned}
+ \label{eq:grid}
+\end{equation}
+For $C_b>0$, each grid branch stays normalized as $h_b$ changes, so
+$\pi_b$ remains its total mass. Accuracy relative to the continuous
+integral is a separate requirement.
+
+The corresponding grouped-mixture node weights are
+$\pi_{bm}^{\mathrm{node}}=\pi_b\kappa_{bm}$, so
+$\sum_m\pi_{bm}^{\mathrm{node}}=\pi_b$. The family for $h_b$ restricts
+the admissible within-branch weights. A mixture with the same kernels,
+grouping, admissible weights and penalty has exactly the same likelihood;
+the branch notation supplies interpretable targets, not a different
+optimization advantage.
+
+Let $p_\vtheta^{\mathrm{grid}}$ be the full mixture density with each branch
+replaced by $g_b^{\mathrm{grid}}$. For a penalty $\operatorname{Pen}$,
+we maximize the penalized finite-grid log likelihood
+\begin{equation}
+ F_n(\vtheta)=\sum_i\log p_\vtheta^{\mathrm{grid}}(x_i)
+                  -\operatorname{Pen}(\vtheta).
+ \label{eq:objective}
+\end{equation}
+Node responsibilities are
+$r_{ibm}=\pi_b\kappa_{bm}k_b(x_i\mid s_{bm})/p_\vtheta^{\mathrm{grid}}(x_i)$.
+The occupancy block of the expectation-maximization (EM) surrogate contains
+\begin{equation}
+ \sum_{i,m}r_{ibm}\bigl\{\log h_b(s_{bm};\eta_b)
+                              -\log C_b(\eta_b)\bigr\}.
+ \label{eq:occupancy}
+\end{equation}
+The normalizing term must remain in the optimization. Appendix~
+\ref{app:numerical-theory} gives the effective-count form and penalized
+mass updates.
+
+In Algorithm~\ref{alg:grid}, $z$ labels an atom, branch node $(b,m)$ or
+residual component. The joint density $p_\vtheta^{\mathrm{grid}}(x,z)$ equals
+$\pi_b\kappa_{bm}k_b(x\mid s_{bm})$ for a branch node. Trials have finite
+$F_n$ and recompute $\kappa_{bm}$ using Equation~\ref{eq:grid}.
+The stationarity residual $g_{\mathrm{stat}}$ is a gradient norm in
+unconstrained coordinates, or a constraint-aware residual on the boundary.
+
+\begin{algorithm}[tbp]
+\caption{Objective-checked finite-grid estimation}
+\label{alg:grid}
+\begin{algorithmic}[1]
+\Require Data $\{x_i\}_{i=1}^n$, dominated noisy-branch model and fixed grid;
+$\operatorname{Pen}$;
+finitely many feasible starts (at least one); $g_{\mathrm{stat}}$;
+$\epsilon_F,\epsilon_{\mathrm{stat}}>0$; iteration limit $T\in\{1,2,\ldots\}$.
+\State $\mathcal C\gets\varnothing$ \Comment{terminal fits}
+\For{each start $\vtheta^{(0)}$}
+ \For{$t=0,\ldots,T-1$}
+  \State $r_i^{(t)}(z)\gets
+   p_{\vtheta^{(t)}}^{\mathrm{grid}}(x_i,z)/
+   p_{\vtheta^{(t)}}^{\mathrm{grid}}(x_i)$ for all $i,z$.
+  \State $\mathcal Q_t(\vtheta)\gets
+   \sum_{i,z:r_i^{(t)}(z)>0}r_i^{(t)}(z)
+       \log p_\vtheta^{\mathrm{grid}}(x_i,z)-\operatorname{Pen}(\vtheta)$.
+  \State $\vtheta\gets\vtheta^{(t)}$.
+  \For{each fitted parameter block}
+   \State Obtain a feasible blockwise trial $\vtheta^+$ for maximizing
+    $\mathcal Q_t$, with other blocks fixed.
+   \State \textbf{if} $F_n(\vtheta^+)\ge F_n(\vtheta)$
+    \textbf{then} $\vtheta\gets\vtheta^+$.
+  \EndFor
+  \State $\vtheta^{(t+1)}\gets\vtheta$;
+   $\Delta_t\gets F_n(\vtheta^{(t+1)})-F_n(\vtheta^{(t)})$.
+  \State \textbf{if} $\Delta_t\le\epsilon_F\{1+|F_n(\vtheta^{(t)})|\}$ \textbf{and}
+      $g_{\mathrm{stat}}(\vtheta^{(t+1)})\le\epsilon_{\mathrm{stat}}$
+      \textbf{then break}.
+ \EndFor
+ \State $\mathcal C\gets\mathcal C\cup\{\vtheta^{(t+1)}\}$;
+  retain objective, stopping status and active constraints.
+\EndFor
+\State \Return $\hat\vtheta\in\operatorname*{arg\,max}_{\vtheta\in\mathcal C}F_n(\vtheta)$,
+ with all start-specific statuses.
+\end{algorithmic}
+\end{algorithm}
+
+Proposition~\ref{prop:gem} in Appendix~\ref{app:model-identities} gives the
+usual EM monotonicity inequality; its proof uses the EM lower bound
+\citep{dempster1977em,wu1983convergence} and is in
+Appendix~\ref{app:numerical-theory}. Algorithm~\ref{alg:grid} checks $F_n$
+for approximate proposals. Failed blocks retain their current values; an unmet stopping
+test at $T$ is flagged as an iteration limit. After covariance
+factorization, a responsibility pass costs $O(nMd^2)$ for $M$ dense-covariance
+nodes, or $O(nMd)$ for isotropic kernels. Total cost also depends on the
+number of iterations and starts. Here $M$ counts all evaluated component
+and branch-node kernels; GEM denotes generalized EM, whose updates increase
+the surrogate without necessarily maximizing it.
+
+With fixed kernels, weight estimation is concave. A positive pseudocount
+penalty can select a unique maximizer even when some likelihood weights are
+unidentified (Section~\ref{sec:identification}). The two-arm experiments use
+closed-form longitudinal
+convolution and direct likelihood optimization. The PBMC analysis uses a
+separate MST width/residual heuristic with a small-mass-change stopping rule.
+Table~\ref{tab:estimators} maps each experiment to its implementation and
+applicable guarantees. Section~\ref{sec:curved-fit} separately evaluates
+joint mass, occupancy and width fitting by direct normalized-quadrature
+likelihood optimization.

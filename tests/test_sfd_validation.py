@@ -1,5 +1,6 @@
 import inspect
 from pathlib import Path
+import re
 
 import numpy as np
 from scipy import sparse
@@ -148,7 +149,10 @@ def test_validation_summary_uses_all_replicates():
 
 def test_location_and_gaussian_driver_do_not_reuse_latent_dimension():
     root = Path(__file__).resolve().parents[1]
-    main = (root / "paper/main.tex").read_text()
+    def expand(text):
+        return re.sub(r"\\input\{([^}]+)\}",
+                      lambda match: expand((root / "paper" / match[1]).read_text()), text)
+    main = expand((root / "paper/main.tex").read_text().split(r"\appendix")[0])
     appendix = "\n".join((root / "paper" / name).read_text() for name in
                          ("supplement.tex", "theory_calculus.tex", "theory_tails.tex"))
     for source in (main, appendix):

@@ -1,0 +1,48 @@
+\section{Model Identities and EM Monotonicity}
+\label{app:model-identities}
+\begin{proposition}[Master expectation identity]
+\label{prop:expectation}
+For a measurable scalar function $g:\mathcal X\to\R$ with $\E_\vtheta|g(X)|<\infty$,
+\begin{equation}
+\begin{split}
+\E_\vtheta g(X)
+&=\sum_a\pi_a g(\xi_a)
+ +\sum_b\pi_b\int_{\mathcal S_b}h_b(s)
+                      \int g(x)K_b(dx\mid s)\,ds\\
+&\quad+\sum_r\pi_r\int g(x)q_r(x)\,dx.
+\end{split}
+\label{eq:expectation}
+\end{equation}
+\end{proposition}
+Condition on the component and then its coordinate to obtain the identity;
+Tonelli--Fubini gives its integrable signed form. Appendix~\ref{app:calculus}
+gives normalization, moments, mixed densities, marginals and conditionals.
+
+\begin{proposition}[Single-trajectory tube special case]
+\label{prop:single-tube}
+Setting $\mathcal A=\mathcal R=\emptyset$, $\mathcal B=\{1\}$,
+$\pi_1=1$ and
+$K_1(dx\mid s)=\Normal(dx;\gamma_1(s),\Sigma_1(s))$ with positive-definite
+$\Sigma_1(s)$ gives exactly
+\[
+ p_{\mathrm{tube}}(x)=\int_{\mathcal S_1}h_1(s)
+       \phi_d\{x;\gamma_1(s),\Sigma_1(s)\}\,ds,
+\]
+where $\phi_d$ denotes the $d$-dimensional Gaussian density.
+\end{proposition}
+This follows by substitution in Definition~\ref{def:sfd}.
+Appendix~\ref{app:special-cases} gives the other layer restrictions.
+
+\begin{proposition}[Fixed-quadrature GEM monotonicity]
+\label{prop:gem}
+Fix the normalized quadrature law, latent label set, parameter space and
+penalty. At the old and proposed iterates, suppose the observed densities
+are finite and positive and the penalties are finite.
+With $\mathcal Q_t$ from Algorithm~\ref{alg:grid},
+\[
+ \mathcal Q_t(\vtheta^+)\ge\mathcal Q_t(\vtheta^{(t)})
+ \quad\Longrightarrow\quad
+ F_n(\vtheta^+)-F_n(\vtheta^{(t)})
+ \ge\mathcal Q_t(\vtheta^+)-\mathcal Q_t(\vtheta^{(t)})\ge0.
+\]
+\end{proposition}

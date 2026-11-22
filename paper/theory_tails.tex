@@ -1,25 +1,28 @@
 \section{Tube-Distance Concentration}
 \label{app:tube-tails}
-This result isolates the probability of leaving a declared tube from the
-geometric distance estimate used to define that tube. In particular, a
-positive reach condition alone is not a derivation of a residual bound.
+How often can an observation fall far from its generating branch? The
+result below combines a bound on normal noise with a geometric remainder
+that accounts for displacement not captured by that noise term. The
+remainder must be verified for the chosen curve and kernel.
 
 \begin{proposition}[Tube-distance concentration from residual tails]
 \label{prop:tube-concentration}
 Let $\Gamma_b=\gamma_b(\mathcal S_b)$ and
 $d_{\Gamma_b}(x)=\inf_{y\in\Gamma_b}\|x-y\|$. On a measurable coordinate
-subset $U_b$ of positive branch-coordinate probability, suppose the observation is
+subset $U_b\subseteq\mathcal S_b$ of positive branch-coordinate probability,
+suppose the observation is
 $X=\gamma_b(S)+t_b(S)\varepsilon_{\parallel,b}
 +N_b(S)\varepsilon_{\perp,b}$. Let
 $0<M_{N,b}=\sup_{s\in U_b}\|N_b(s)\|_{\mathrm{op}}<\infty$.
-Assume a nonnegative measurable remainder $R_b$ and radius $\rho_b>0$
+Assume a nonnegative measurable random remainder $R_b$ and validity radius $\rho_b>0$
 satisfy
 \[
  d_{\Gamma_b}(X)\le M_{N,b}\|\varepsilon_{\perp,b}\|+R_b
  \quad\text{whenever }S\in U_b\text{ and }
  M_{N,b}\|\varepsilon_{\perp,b}\|+R_b<\rho_b.
 \]
-For $0<r<\rho_b$ and $0<\eta<1$, set $a=(1-\eta)r/M_{N,b}$ and
+For an escape radius $0<r<\rho_b$ and split fraction $0<\eta<1$,
+set the residual threshold $a=(1-\eta)r/M_{N,b}$ and
 \begin{align*}
  \Delta_b(r,\eta)
  &=\Pbb(S\notin U_b\mid Z=b)\\
@@ -32,8 +35,11 @@ Essential suprema use the branch-coordinate law. Then
 \[
  \Pbb\{d_{\Gamma_b}(X)>r\mid Z=b\}\le\Delta_b(r,\eta).
 \]
-For $n_b$ observations conditional on branch $b$, the probability that at
-least one leaves the radius-$r$ tube is at most $n_b\Delta_b(r,\eta)$.
+For $n_b$ observations each having the branch law $P_b$,
+\[
+ \Pbb\left\{\max_{i\le n_b}d_{\Gamma_b}(X_i)>r\right\}
+       \le n_b\Delta_b(r,\eta).
+\]
 For $n$ draws from the mixture and an active branch subset $\mathcal B_0$,
 \[
  \Pbb\{\exists i:Z_i\in\mathcal B_0,
@@ -42,25 +48,54 @@ For $n$ draws from the mixture and an active branch subset $\mathcal B_0$,
 \]
 \end{proposition}
 \begin{proof}
-If $S\in U_b$, $\|\varepsilon_{\perp,b}\|\le a$ and $R_b\le\eta r$,
-the assumed bound is at most $r<\rho_b$. The escape event is therefore
-contained in the union of the three complement events in $\Delta_b$.
-Conditioning on $S$ and applying the union bound proves the first assertion.
-Union bounds over observations and then mixture labels give the other two.
-They do not require independence beyond the stated one-observation laws.
+On $\{S\in U_b,\|\varepsilon_{\perp,b}\|\le a,R_b\le\eta r\}$,
+\[
+ M_{N,b}\|\varepsilon_{\perp,b}\|+R_b
+ \le M_{N,b}a+\eta r=r<\rho_b,
+ \qquad d_{\Gamma_b}(X)\le r.
+\]
+Thus, conditional on $Z=b$,
+\begin{align*}
+ \{d_{\Gamma_b}(X)>r\}
+ &\subseteq\{S\notin U_b\}
+   \cup\{S\in U_b,\|\varepsilon_{\perp,b}\|>a\}\\
+ &\quad\cup\{S\in U_b,R_b>\eta r\}.
+\end{align*}
+Integrating the last two conditional probabilities against $h_b(s)ds$
+and bounding each by its essential supremum gives $\Delta_b(r,\eta)$.
+For branch-law observations the union bound gives
+\[
+ \Pbb\left\{\max_{i\le n_b}d_{\Gamma_b}(X_i)>r\right\}
+ \le\sum_{i=1}^{n_b}\Pbb\{d_{\Gamma_b}(X_i)>r\}
+ \le n_b\Delta_b(r,\eta).
+\]
+For mixture draws, the same bound and conditioning on labels give
+\[
+ \Pbb\{\exists i:Z_i\in\mathcal B_0,d_{\Gamma_{Z_i}}(X_i)>r\}
+ \le\sum_{i=1}^n\sum_{b\in\mathcal B_0}
+       \pi_b\Pbb\{d_{\Gamma_b}(X_i)>r\mid Z_i=b\}
+ \le n\sum_{b\in\mathcal B_0}\pi_b\Delta_b(r,\eta).
+\]
+These union bounds use only the stated one-observation marginals.
 \end{proof}
 
 \begin{corollary}[Gaussian residual-tail specialization]
 \label{cor:gaussian-tube-tail}
 In Proposition~\ref{prop:tube-concentration}, suppose conditionally on $S=s$
 that $\varepsilon_{\perp,b}=A_b(s)G$ with
-$G\sim\Normal(0,I_{r_b^{\varepsilon}})$. Set
+$G\sim\Normal(0,I_{r_b^{\varepsilon}})$. Here
+$r_b^{\varepsilon}$ is the Gaussian driver dimension,
+$G\in\R^{r_b^{\varepsilon}}$, and
+$A_b(s)\in\R^{(d-1)\times r_b^{\varepsilon}}$ maps it to the normal
+coordinate residual. Set
 \[
  \bar m_b=\operatorname*{ess\,sup}_{s\in U_b}\E\|A_b(s)G\|,
  \qquad
  \bar\sigma_b=\operatorname*{ess\,sup}_{s\in U_b}\|A_b(s)\|_{\mathrm{op}}.
 \]
-If $0<\bar\sigma_b<\infty$, the normal-residual term in $\Delta_b$ is
+Thus $\bar m_b$ bounds the conditional mean residual norm and
+$\bar\sigma_b$ bounds the noise-map operator norm. If
+$0<\bar\sigma_b<\infty$, the normal-residual term in $\Delta_b$ is
 bounded by
 \[
  \exp\left\{-\frac{(a-\bar m_b)_+^2}{2\bar\sigma_b^2}\right\}.
@@ -68,15 +103,28 @@ bounded by
 If $\bar\sigma_b=0$, that term is zero for $a>0$.
 \end{corollary}
 \begin{proof}
-For fixed $s$, the Gaussian function $g\mapsto\|A_b(s)g\|$ is
-$\|A_b(s)\|_{\mathrm{op}}$-Lipschitz. Gaussian Lipschitz concentration
-\citep{boucheron2013concentration} bounds its upper tail above its mean
-by $\exp\{-t^2/(2\|A_b(s)\|_{\mathrm{op}}^2)\}$ for $t\ge0$.
-Use the trivial bound one when $a$ is below the mean, otherwise take
-$t=a-\E\|A_b(s)G\|$. Uniform bounds on the mean and Lipschitz constant
-give the display. Zero operator norm gives zero residual almost surely.
+For fixed $s$ and $g,g'\in\R^{r_b^{\varepsilon}}$,
+\[
+ \bigl|\|A_b(s)g\|-\|A_b(s)g'\|\bigr|
+ \le\|A_b(s)(g-g')\|
+ \le\|A_b(s)\|_{\mathrm{op}}\|g-g'\|.
+\]
+When $\|A_b(s)\|_{\mathrm{op}}>0$, Gaussian Lipschitz concentration
+\citep{boucheron2013concentration} gives, for $t\ge0$,
+\[
+ \Pbb\{\|A_b(s)G\|>\E\|A_b(s)G\|+t\}
+ \le\exp\left\{-\frac{t^2}{2\|A_b(s)\|_{\mathrm{op}}^2}\right\}.
+\]
+For $a>\bar m_b$, choose $t=a-\E\|A_b(s)G\|\ge a-\bar m_b$;
+for $a\le\bar m_b$, use the bound one. Therefore
+\[
+ \operatorname*{ess\,sup}_{s\in U_b}
+ \Pbb(\|\varepsilon_{\perp,b}\|>a\mid S=s,Z=b)
+ \le\exp\left\{-\frac{(a-\bar m_b)_+^2}{2\bar\sigma_b^2}\right\}.
+\]
+If $\bar\sigma_b=0$, then $A_b(s)=0$ almost everywhere and the probability
+is zero for $a>0$.
 \end{proof}
 
-Other observation kernels enter the same first proposition through their
-own residual tails. It is the kernel law and the assumed geometric remainder,
-not the name of the mixture family, that determine concentration.
+Other observation kernels enter Proposition~\ref{prop:tube-concentration}
+through their residual tails and the corresponding geometric remainder.

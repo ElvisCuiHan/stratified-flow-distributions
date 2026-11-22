@@ -2,9 +2,12 @@
 \label{app:fermat-construction}
 The Fermat quintic
 $\mathcal Q=\{\sum_{j=0}^4z_j^5=0\}\subset\mathbb{CP}^4$
-is a standard Calabi--Yau example \citep{hendi2024invariant}.
+is a standard Calabi--Yau example \citep{hendi2024invariant}. Here
+$\mathbb{CP}^4$ is complex projective four-space and
+$[z_0:\cdots:z_4]$ are its homogeneous coordinates.
 Fixing projective coordinates $[-1:z_1:z_2:0:0]$ selects the affine curve
-$z_1^5+z_2^5=1$, of two real dimensions. For $w=u+iv$, put
+$z_1^5+z_2^5=1$, of two real dimensions. For real coordinates $u,v$,
+complex coordinate $w=u+iv$ and imaginary unit $i=\sqrt{-1}$, put
 \begin{equation}
  \begin{split}
  z_1&=e^{2\pi i k/5}(\sin w)^{2/5},\qquad
@@ -14,7 +17,9 @@ $z_1^5+z_2^5=1$, of two real dimensions. For $w=u+iv$, put
  \end{split}
  \label{eq:fermat-projection}
 \end{equation}
-where $k,\ell\in\{0,\ldots,4\}$ and the powers use the principal complex
+where $k,\ell\in\{0,\ldots,4\}$ label roots, $\operatorname{Re}$ and
+$\operatorname{Im}$ select real and imaginary parts, and
+$F(u,v;k,\ell)\in\R^3$ is the display projection. The powers use the principal complex
 logarithm. Since $\sin^2w+\cos^2w=1$, every generated pair satisfies the
 section equation. Figure~\ref{fig:fermat-section} plots $F$ on
 $u\in[0.025,\pi/2-0.025]$, $v\in[-1,1]$.

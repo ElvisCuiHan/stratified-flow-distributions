@@ -20,9 +20,10 @@ Figure~\ref{fig:reference-histograms} complements these declared-geometry
 examples with empirical views of Gaussian, skew-mixture and banana-transform
 reference samples. Joint and marginal histograms expose different aspects
 of the same sample shape. Each display uses 500 stored training observations;
-the fitted-method comparisons begin in Section~\ref{sec:experiments}.
+the fitted-method comparisons are reported in Section~\ref{sec:experiments}.
 Appendix~\ref{app:visual-examples} records the construction details for
-Figures~\ref{fig:elvis-example}--\ref{fig:reference-histograms}.
+Figure~\ref{fig:elvis-example} and
+Figures~\ref{fig:volcano}--\ref{fig:reference-histograms}.
 
 \begin{figure}[t]
 \centering
@@ -32,20 +33,4 @@ and banana transform. Top: $24\times24$ bin densities in the first two
 coordinates. Bottom: first-coordinate marginals. Each scenario uses all
 500 training draws.}
 \label{fig:reference-histograms}
-\end{figure}
-
-\paragraph{Density surfaces.}
-Figure~\ref{fig:density-examples} shows four specified bivariate laws,
-including a Doraemon-style face. These are density surfaces over two
-coordinates, not three-dimensional observation models. Appendix~
-\ref{app:visual-examples} records the display transformation.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.94\linewidth,clip]{figures/specified_density_surfaces.pdf}
-\caption{Specified snowflake, Doraemon-style face, maze and ECG-like
-densities. Height and color use a separate nonlinear relative scale in each
-panel, revealing shape rather than comparing absolute density. Curves
-contribute Gaussian tubes; localized peaks are Gaussian blobs.}
-\label{fig:density-examples}
 \end{figure}

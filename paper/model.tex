@@ -1,0 +1,139 @@
+\section{The SFD Probability Law}
+\label{sec:law}
+The model has three layers: component selection, a latent coordinate
+within a branch, and an observation conditional on that coordinate.
+An exact branch maps the coordinate directly to an observation; a noisy
+tube replaces that point by a distribution around it.
+
+Let $X\in\mathcal X\subseteq\R^d$ be the observed state vector, $x$ a
+realization, and $d$ the ambient dimension. Finite,
+disjoint index sets $\mathcal A$, $\mathcal B$ and $\mathcal R$ label atoms,
+branches and residual components; write
+$\mathcal K=\mathcal A\cup\mathcal B\cup\mathcal R$.
+A declared skeleton specifies atom locations $\xi_a$, branch maps
+$\gamma_b:\mathcal S_b\to\mathcal X$, and residual components with normalized
+densities $q_r$. Each compact coordinate domain
+$\mathcal S_b\subseteq\R^{m_b}$ has intrinsic dimension $m_b$ and finite positive volume. Let $h_b$ be a
+normalized coordinate density and $K_b(dx\mid s)$ a measurable probability
+kernel, that is, the conditional observation law at coordinate $s$ on
+branch $b$. The parameter collection $\vtheta$ comprises the free masses
+and parameters of the declared component families; their dependence on
+$\vtheta$ is suppressed below. All component laws are supported on $\mathcal X$.
+\begin{definition}[Stratified Flow Distribution (SFD)]
+An SFD,\label{def:sfd} with Chinese alias \SFDChineseName, is the probability law
+\begin{equation}
+ P_\vtheta(dx)=\sum_{a\in\mathcal A}\pi_a\delta_{\xi_a}(dx)
+  +\sum_{b\in\mathcal B}\pi_b\int_{\mathcal S_b}
+           h_b(s)K_b(dx\mid s)\,ds
+  +\sum_{r\in\mathcal R}\pi_rq_r(x)\,dx,
+ \label{eq:law}
+\end{equation}
+Here $\pi_c$ is the mass of component $c$, $\delta_{\xi_a}$ is a unit point
+mass at $\xi_a$, and $ds$ and $dx$ denote Lebesgue integration in the
+coordinate and ambient spaces. The masses satisfy $\pi_c\ge0$ and $\sum_{c\in\mathcal K}\pi_c=1$.
+\end{definition}
+Each component integrates to one. Exact branches use
+$K_b(dx\mid s)=\delta_{\gamma_b(s)}(dx)$;
+full-rank Gaussian tubes use
+$K_b(dx\mid s)=\Normal(dx;\gamma_b(s),\Sigma_b(s))$ with
+$\Sigma_b(s)\in\R^{d\times d}$ positive definite. A localized Gaussian blob
+is a continuous component, distinct from a Dirac atom.
+We use $\Normal(\mu,V)$ for a Gaussian law with mean $\mu$ and covariance
+$V$, and $I_d$ for the $d\times d$ identity matrix. Probability and
+expectation are denoted by $\Pbb$ and $\E$; a subscript specifies the law.
+Bold parameter and coefficient vectors are distinguished from their scalar
+entries; other vectors and matrices are specified by dimension. All vectors
+are columns. Appendix~\ref{app:notation} collects notation and operators.
+
+The Doraemon-style face in Figure~\ref{fig:density-examples}b illustrates
+the difference between a narrow peak and a point mass. Noise around an
+outline gives a ridge; a Gaussian concentrated near one location gives a
+peak. Both assign zero probability to any single point. The vertical
+axis shows relative density, not a third observed coordinate. For a face
+constructed in three spatial dimensions, see Figure~\ref{fig:face-example}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.94\linewidth,clip]{figures/specified_density_surfaces.pdf}
+\caption{Specified snowflake, Doraemon-style face, maze and ECG-like
+densities. Height and color use a separate nonlinear relative scale in each
+panel, revealing shape rather than comparing absolute density. Curves
+contribute Gaussian tubes; localized peaks are Gaussian blobs.}
+\label{fig:density-examples}
+\end{figure}
+
+Point masses, exact curves and full-dimensional densities assign
+probability to different kinds of sets. To evaluate them in one likelihood,
+we use a common dominating measure $\nu$. For a fixed finite skeleton it can include
+Lebesgue measure, atom measures, and coordinate-pushforward measures of exact
+branches. Densities in $p_\vtheta=dP_\vtheta/d\nu$ must all use that common
+reference. If every component is regularized, Lebesgue measure suffices.
+All experiments use full-rank densities in common observed coordinates.
+For moving singular supports, a common reference for the whole parameter
+family must be established separately.
+
+\paragraph{Three distinct summaries.}
+The expectation identity and single-trajectory special case are stated in
+Appendix~\ref{app:model-identities}; the following quantities are the
+targets used in the main analysis.
+With component label $Z\in\mathcal K$ and coordinate
+$S\in\mathcal S_b$ conditional on $Z=b$, the mass and longitudinal
+mean are
+\[
+ \pi_b=\Pbb(Z=b),\qquad
+ \bar s_b=\E(S\mid Z=b)=\int_{\mathcal S_b}s h_b(s)\,ds.
+\]
+The transverse part of the observation kernel describes spread around the
+branch. These are latent-component quantities: overlapping tubes and
+residuals also contribute probability to any observed neighborhood of a
+curve. Consequently, that neighborhood probability generally differs from
+$\pi_b$. Figure~\ref{fig:elvis-example} turns selected image-plane curves
+into a concrete SFD by declaring their masses, coordinate laws and kernels.
+
+\paragraph{Local geometry and coordinate conventions.}
+For a regular curve with coordinate derivative $\dot\gamma_b$, let
+$t_b(s)=\dot\gamma_b(s)/\|\dot\gamma_b(s)\|\in\R^d$
+be its unit tangent and $N_b(s)\in\R^{d\times(d-1)}$ an orthonormal normal
+frame. Conditional on $S=s,Z=b$, let the scalar perturbation
+$\varepsilon_{\parallel,b}$ and vector perturbation
+$\varepsilon_{\perp,b}\in\R^{d-1}$ be independent centered Gaussians with
+variance $\sigma_{\parallel,b}^2(s)$ and covariance
+$\Sigma_{\perp,b}(s)\in\R^{(d-1)\times(d-1)}$. Then
+\begin{equation}
+ \begin{split}
+ X&=\gamma_b(S)+t_b(S)\varepsilon_{\parallel,b}
+                      +N_b(S)\varepsilon_{\perp,b},\\
+ \Sigma_b(s)&=\sigma_{\parallel,b}^2(s)t_b(s)t_b(s)^\top
+                +N_b(s)\Sigma_{\perp,b}(s)N_b(s)^\top.
+ \end{split}
+ \label{eq:frame}
+\end{equation}
+For a one-to-one regular $C^1$ exact branch with image
+$\Gamma_b=\gamma_b(\mathcal S_b)$, write $\#$ for pushforward of a measure
+and $\mathcal H^1|_{\Gamma_b}$ for arc-length (one-dimensional Hausdorff)
+measure restricted to the curve. The conditional law
+$P_b=(\gamma_b)_\#\{h_b(s)ds\}$ has density
+\begin{equation}
+ \frac{dP_b}{d(\mathcal H^1|_{\Gamma_b})}\{\gamma_b(s)\}
+       =\frac{h_b(s)}{\|\dot\gamma_b(s)\|}.
+ \label{eq:intrinsic}
+\end{equation}
+Transporting the coordinate density and kernel under an increasing smooth
+reparameterization preserves the branch law and mass. Coordinate means
+require a shared coordinate system; normalized arc length removes coordinate warping
+when origin, orientation, and branch correspondence are shared. Appendix~
+\ref{app:geometry} gives the transformations and distinguishes latent
+skeleton connectivity from the support of noisy observations.
+
+\paragraph{Allocation and conditioning.}
+Let $P_c$ be the normalized law of component $c$ and $g_c=dP_c/d\nu$
+its density relative to the common reference. For $p_\vtheta(x)>0$,
+\begin{equation}
+ \Pbb(Z=c\mid X=x)=\frac{\pi_cg_c(x)}{\sum_{c'}\pi_{c'}g_{c'}(x)}.
+ \label{eq:responsibility}
+\end{equation}
+For an event $A$ of positive probability, its component masses become
+$\pi_cP_c(A)/\sum_{c'}\pi_{c'}P_{c'}(A)$. Marginals, event probabilities,
+and conditional simulation follow from the same mixture law. The fitted
+occupancy describes a static distribution; a model for time-ordered
+observations is needed to estimate transition rates or probability flux.

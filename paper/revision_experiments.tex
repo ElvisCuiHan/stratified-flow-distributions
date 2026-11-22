@@ -1,0 +1,63 @@
+\subsection{A Group Can Be Identified When Its Weights Are Not}
+\label{sec:identification-experiment}
+Three unit-variance Gaussian kernels have means $-\delta/2$, $\delta/2$
+and $3$, with generating weights $(0.2,0.3,0.5)$. We vary
+$\delta\in\{0,0.05,0.2,1\}$ and $n\in\{400,1600\}$, using 200 repetitions
+per setting. At $\delta=0$, $w_1+w_2$ is identified, whereas $w_1$ and
+$w_1+w_3$ are not. Four fixed starts fit the unpenalized likelihood;
+the largest training likelihood selects the reported fit.
+
+For exact duplicates, group-mass RMSE is \RevGroupRMSESmall{} at $n=400$
+and \RevGroupRMSELarge{} at $n=1600$. Nominal 95\% intervals for that target
+cover in \RevGroupCoverageSmall{} and \RevGroupCoverageLarge{} available
+cases. Separate component weights vary across likelihood-equivalent fits.
+At positive separation the weights are identified in the population,
+but nearly coincident kernels remain difficult to separate in finite samples.
+For $\delta=0.05$, regular intervals for $w_1$ are available in only
+\RevWeakAvailableSmall{} and \RevWeakAvailableLarge{} repetitions.
+Figure~\ref{fig:revision-identification} reports recovery and availability
+separately. Appendix~\ref{app:revision-experiments} retains all boundaries,
+interval exclusions and three fixed-prior sensitivity fits per dataset.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/revision_identification.pdf}
+\caption{Grouped identification with coincident and separated kernels.
+Each point summarizes 200 repetitions. Individual-weight RMSE is shown
+only at positive separation; no interval is reported for an unidentified
+target or a selected fit outside the regularity checks.}
+\label{fig:revision-identification}
+\end{figure}
+
+\subsection{Joint Fitting on a Continuous Curved Branch}
+\label{sec:curved-fit}
+The supplied curve is $\gamma(s)=(2s-1,0.7\sin(2\pi s))$, $s\in[0,1]$.
+Its coordinate density is proportional to
+$\exp\{\eta_1(2s-1)+\eta_2((2s-1)^2-1/3)\}$ with
+$(\eta_1,\eta_2)=(1,-0.6)$. The tube has mass $0.85$ and isotropic width
+$\sigma\in\{0.08,0.20\}$; the remaining mass follows
+$\Normal(0,2.25I_2)$. Exact rejection sampling generates continuous
+coordinates, independently of the integration nodes. Each repetition
+provides 1000 training and 1000 test observations.
+
+We jointly estimate mass, both occupancy coefficients and width at
+$M\in\{12,24,48,96,192\}$ Gauss--Legendre nodes, using three fixed starts.
+All grid sizes are retained; test scores do not select a grid or a start.
+Across 750 fits, \RevCurvedStationary{} satisfy the solver and projected-score
+checks, and \RevCurvedBoundary{} meet a parameter bound. At the selected
+parameters, the maximum training log-density discrepancy from a 384-node
+reference falls from $\RevGridCoarse$ at $M=12$ to $\RevGridFine$ at $M=96$
+and $\RevGridFinest$ at $M=192$ (Figure~\ref{fig:revision-curved}).
+Thus a converged finite-grid fit can still have appreciable integration
+error. The appendix reports parameter recovery, score and Hessian checks,
+and agreement with a second high-resolution rule and adaptive integration.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/revision_curved.pdf}
+\caption{Curved-branch joint fitting over 25 repetitions per width.
+a: the largest training-query log-density error at the selected fits.
+b: width RMSE. Integration error is evaluated at fixed fitted parameters;
+the reference rules do not choose the fit.}
+\label{fig:revision-curved}
+\end{figure}

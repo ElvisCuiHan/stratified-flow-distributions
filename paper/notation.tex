@@ -1,0 +1,110 @@
+\section{Notation and Reading Conventions}
+\label{app:notation}
+The model notation is collected below. Symbols used only in a calculation
+are defined there; the second table locates these local conventions.
+Bold lowercase symbols denote stacked parameter or coefficient vectors,
+with non-bold scalar entries. Random vectors such as $X$ and matrices such
+as $\Sigma_b$ retain conventional statistical typefaces. All vectors are
+columns, with dimensions specified at first use.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{0.29\linewidth}p{0.67\linewidth}@{}}
+\toprule
+Core symbol & Meaning \\
+\midrule
+\endfirsthead
+\toprule
+Core symbol & Meaning (continued) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$X,x;\ d,n$ & Observed state and its realization in
+$\mathcal X\subseteq\R^d$; ambient dimension and sample size.
+$X_i,x_i$ index observations; $X_j$ indexes a coordinate when stated.\\
+$\mathcal A,\mathcal B,\mathcal R;\ \mathcal K$ & Atom, branch and residual
+index sets; their disjoint union. Indices $a,b,r$ select the respective
+layers, while $c$ ranges over all components.\\
+$Z,S,s;\ \mathcal S_b,m_b$ & Component label, latent branch coordinate and
+its value; coordinate domain and dimension, $\mathcal S_b\subseteq\R^{m_b}$.\\
+$\pi_c,\xi_a,\gamma_b$ & Component probability, atom location in $\R^d$,
+and branch map $\gamma_b:\mathcal S_b\to\mathcal X$.\\
+$h_b,K_b,q_r$ & Coordinate density, conditional observation kernel and
+residual density; each is normalized on its declared space.\\
+$\bar s_b,\Sigma_b(s)$ & Coordinate mean $\E(S\mid Z=b)\in\R^{m_b}$ and,
+for a Gaussian tube, conditional covariance of $X$ at $s$, in
+$\R^{d\times d}$.\\
+$\vtheta,P_\vtheta,p_\vtheta$ & Free parameter collection, SFD law and
+density $p_\vtheta=dP_\vtheta/d\nu$. Component-parameter dependence is
+suppressed unless needed in a calculation.\\
+$\nu,\lambda_d,ds,dx$ & Common reference measure, ambient Lebesgue
+measure, and coordinate/ambient Lebesgue integration elements.\\
+$P_c,g_c$ & Normalized component law and its density $dP_c/d\nu$.
+All $g_c$ use the same reference before they are added.\\
+$\delta_\xi,\Normal(\mu,V),\phi_d$ & Point mass at $\xi$; Gaussian law
+with mean $\mu$ and covariance $V$; its $d$-dimensional density.
+$\Normal(dx;\mu,V)$ writes the Gaussian as a measure.\\
+\end{longtable}
+
+\begin{longtable}{@{}p{0.29\linewidth}p{0.67\linewidth}@{}}
+\toprule
+Local notation & Meaning and location \\
+\midrule
+\endfirsthead
+\toprule
+Local notation & Meaning and location (continued) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$t_b,N_b,\Sigma_{\perp,b}$ & Unit tangent, normal frame and normal-coordinate
+covariance in Equation~\ref{eq:frame}. Arc-length density uses
+$\mathcal H^1$ in Equation~\ref{eq:intrinsic}; coordinate transport and
+normalized arc length $u_b$ are in Appendix~\ref{app:geometry}.\\
+$s_{bm},w_{bm},\kappa_{bm},C_b$ & Quadrature node, integration weight,
+normalized node probability and normalizer; $\eta_b$ parameterizes $h_b$.
+Section~\ref{sec:learning} distinguishes the finite-grid law from the
+continuous branch integral.\\
+$F_n,r_{ibm},n_c^{\mathrm{eff}}$ & Penalized grid log likelihood,
+branch-node responsibility and effective count. Section~\ref{sec:learning}
+defines the objective and responsibilities; Appendix~\ref{app:numerical-theory}
+gives the count-based updates and Dirichlet concentrations $\alpha_c$.\\
+$\vweight,f_j,\vtarget,\mathcal V_0$ & Fixed-kernel mixture weights,
+kernels, target coefficients and density-preserving weight directions
+(Section~\ref{sec:identification}). Mixture probabilities $w_j$ differ
+from quadrature weights $w_{bm}$.\\
+$U,I_{\vweight},\vbeta_\vtarget,\phi$ & Score, Fisher information,
+target gradient and influence function for the fixed-kernel model.
+Their free-coordinate formulas are in Appendix~\ref{app:proof};
+$\phi$ here is not a Gaussian density.\\
+$\Theta,\vtheta_0,U_0,I_0,\psi$ & Regular parameter chart, true parameter,
+score, information and target map in Theorem~\ref{thm:regular-finite-sfd}.
+Here $p$ and $q$ are parameter and target dimensions. Proof-local
+directions, Hessians and contrast statistics are defined in
+Appendix~\ref{app:regular-theory}.\\
+$g_c^{\mathrm{Leb}},T_J,\nu_{-J},\tau_b$ & Lebesgue component density,
+coordinate projection, projected reference and conditional branch-coordinate
+density (Appendix~\ref{app:calculus}). The projection index set $J$ is
+distinct from the score second-moment matrix in the interval calculation.\\
+$\tilde\vtheta_n,\tilde\ell_n$ & Constrained estimator in
+Appendix~\ref{app:regular-theory}; numerical estimator and criterion in
+Appendix~\ref{app:numerical-theory}. Each result specifies its role.\\
+$d_{\mathrm{TV}},W_p$ & Total variation and order-$p$ Wasserstein distances
+in Appendix~\ref{app:numerical-theory}; here $p$ is a transport order.\\
+$\rho_b,j_b,v_b,D_b$ & Edge occupancy, current, drift and diffusivity in
+the proposed temporal extension (Appendix~\ref{app:geometry}). Its time
+coordinate and coefficients are local to that extension.\\
+\end{longtable}
+\endgroup
+
+\paragraph{Conventions.}
+Vector norms are Euclidean and matrix operator norms are spectral.
+The symbol $I_d$ denotes the identity, $\top$ transpose, and $+$ on an
+information matrix the Moore--Penrose pseudoinverse. A dot denotes the
+Jacobian of a target map or the derivative of a curve, according to its
+argument. The notation $T_\#\mu$ means the pushforward measure,
+$(T_\#\mu)(A)=\mu(T^{-1}(A))$. Expectations use the law specified in the
+statement; almost-everywhere equalities use the named reference measure.

@@ -21,16 +21,16 @@ def test_readme_local_links_and_images_exist():
     assert "docs/assets/banner.png" in text
 
 
-def test_checked_paper_has_34_pages_and_no_private_paths():
+def test_checked_paper_has_all_figures_and_no_private_paths():
     reader = PdfReader(ROOT / "paper/sfd_preprint.pdf")
-    assert len(reader.pages) == 34
+    assert len(reader.pages) == 64
     text = "\n".join(page.extract_text() for page in reader.pages)
     for forbidden in ("/Users/", "/var/folders/", "/private/", "SHA256", "sha256"):
         assert forbidden not in text
 
 
 def test_paper_title_and_public_code_link():
-    title = "Stratified Flow Distributions: Branch Mass, Occupancy, and Noise"
+    title = "Stratified Flow Distributions: Branch Probabilities and Likelihood Computation"
     reader = PdfReader(ROOT / "paper/sfd_preprint.pdf")
     assert reader.metadata.title == title
     assert title in (ROOT / "README.md").read_text()

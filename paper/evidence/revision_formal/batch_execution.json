@@ -1,0 +1,37 @@
+{
+  "budget_seconds": 1200.0,
+  "jobs": [
+    {
+      "name": "identification_n400",
+      "returncode": 0,
+      "status": "completed",
+      "seconds": 6.628921207971871
+    },
+    {
+      "name": "identification_n1600",
+      "returncode": 0,
+      "status": "completed",
+      "seconds": 8.628624250006396
+    },
+    {
+      "name": "curved",
+      "returncode": 0,
+      "status": "completed",
+      "seconds": 150.36507274996256
+    },
+    {
+      "name": "pbmc",
+      "returncode": 0,
+      "status": "completed",
+      "seconds": 108.72099695901852
+    },
+    {
+      "name": "audit",
+      "returncode": 0,
+      "status": "completed",
+      "seconds": 21.015338249970227
+    }
+  ],
+  "status": "completed",
+  "wall_seconds": 295.36151499999687
+}

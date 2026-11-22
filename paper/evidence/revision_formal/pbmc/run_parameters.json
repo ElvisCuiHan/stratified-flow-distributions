@@ -1,0 +1,43 @@
+{
+  "out": "paper/evidence/revision_formal/pbmc",
+  "reps": 25,
+  "raw": "public PBMC3k filtered counts, supplied separately",
+  "original": "paper/evidence/revision_original_pbmc",
+  "max_seconds": 1029.3756984999636,
+  "stage": "formal",
+  "runner": "scripts/run_revision_pbmc_pilot.py",
+  "evidence_stage": "formal",
+  "protocol": "134_revision_formal_contract_20261029.md",
+  "raw_sha256": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+  "readouts": [
+    "PCs",
+    "PCs+density",
+    "PCs+density+SFD",
+    "PCs+density+GMM",
+    "PCs+density+GMM+SFD",
+    "PCs+boosting",
+    "PCs+RBF"
+  ],
+  "sfd_options": {
+    "tube_landmarks": 24,
+    "quadrature": 12,
+    "min_sigma": 0.001,
+    "sigma_scale": 1.0,
+    "reg": 1e-05,
+    "min_weight": 0.0001,
+    "em_max_iter": 200,
+    "em_tol": 1e-06
+  },
+  "tuning": "fully nested representation and density fits; common inner split",
+  "runtime": {
+    "python": "3.12.4",
+    "numpy": "2.5.1",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.0"
+  },
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

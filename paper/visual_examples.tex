@@ -31,14 +31,15 @@ third-coordinate observations. Its localized Gaussian components have
 positive covariance, whereas an exact atom in Definition~\ref{def:sfd}
 is a point mass. The main-text density surfaces in
 Figure~\ref{fig:density-examples} use the first two coordinates instead.
-Their displayed heights are proportional to $(p/\max p)^a$, with
+Writing $p$ for the bivariate density and $\max p$ for its maximum on
+the plotted grid, displayed heights are proportional to $(p/\max p)^a$, with
 panel-specific exponents $a=0.28,0.1664,0.36,0.36$ for the snowflake,
 face, maze and ECG-like laws. Colors also use panel-specific nonlinear
 relative scales. The face uses tube SD 0.070 and blob SD 0.105, different
 from the narrower sample illustration below. These displays are specified
 laws, without fitted-method comparisons.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.93\linewidth,clip]{figures/face_example_3d.pdf}
 \caption{A stylized-face SFD with 16 Gaussian tubes and five localized
@@ -51,5 +52,3 @@ third-coordinate SD is 0.012. The right panel uses actual $X_3$ values with
 unequal display scales.}
 \label{fig:face-example}
 \end{figure}
-
-\FloatBarrier

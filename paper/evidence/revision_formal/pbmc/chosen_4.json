@@ -1,0 +1,25 @@
+{
+  "PCs": {
+    "C": 0.1
+  },
+  "PCs+density": {
+    "C": 0.1
+  },
+  "PCs+density+SFD": {
+    "C": 1.0
+  },
+  "PCs+density+GMM": {
+    "C": 10.0
+  },
+  "PCs+density+GMM+SFD": {
+    "C": 0.1
+  },
+  "PCs+boosting": {
+    "leaves": 7,
+    "l2": 10.0
+  },
+  "PCs+RBF": {
+    "gamma": 1.0,
+    "C": 0.1
+  }
+}

@@ -2,7 +2,7 @@
 \clearpage
 \section{External-Family Density Controls}
 \label{app:external-density-controls}
-These two archived comparisons characterize generic density estimators on
+These comparisons evaluate generic density estimators on
 classical and copula distributions. Each uses five repetitions with 1000
 training and 1000 independent test observations per scenario. Oracle rows
 evaluate the known generating density; neither comparison fits an SFD.
@@ -13,10 +13,12 @@ the archived status columns identify those runs.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,clip]{figures/classical_density_controls.pdf}
-\caption{Classical distributions: correlated Gaussian, Student-$t$,
-asymmetric Gaussian mixture, Gaussian mixture and banana transform.
-Bars show mean test log density and one Monte Carlo SE over five
-repetitions. The oracle is the generating density; no SFD is fitted.}
+\caption{Classical-distribution controls. The gap is the generating-density
+test log score minus the fitted-model score on the same test sample
+(nats per observation; lower is better). Pastel bars and labels give the
+mean; circles show five repetitions, and diamonds with whiskers show the
+mean and one paired Monte Carlo SE. Vertical scales vary by panel.
+No SFD is fitted.}
 \label{fig:classical-controls}
 \end{figure}
 

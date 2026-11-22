@@ -1,0 +1,127 @@
+\section{Experiments}
+\label{sec:experiments}
+The experiments examine grouped identification, quadrature fitting,
+recovery of mass and occupancy changes, sensitivity to geometry and noise,
+and prediction from posterior allocation. Identification uses 200
+repetitions per setting; other studies use 25. Here SE means standard error, RMSE root mean
+squared error, GMM Gaussian mixture model, KDE kernel density estimation,
+PCA principal component analysis, and MST minimum spanning tree. Simulation
+repetitions are independent; PBMC splits overlap within one cell collection.
+Unless labeled SD, numbers in parentheses are Monte Carlo SEs of displayed means. Generating
+labels are used for evaluation, not fitting. Appendix~\ref{app:experiments}
+specifies optimizers, controls, preprocessing, and stopping rules; all
+prespecified density and marker controls appear in Appendix~\ref{app:controls}.
+
+\subsection{When a Width Change Becomes a Mass Change}
+\label{sec:mechanism}
+Two unit-length arms meet at angles $\pm\pi/6$. Each branch coordinate is
+$\Normal(\mu_b^{\mathrm{loc}},0.16^2)$ truncated to $[0,1]$, where
+$\mu_b^{\mathrm{loc}}$ is the untruncated normal location. Observation
+noise has tangent SD $0.025$ and normal SD $\sigma_b$. The residual is
+$\Normal((0.4,0),0.55^2 I_2)$. The reference has masses $(0.4,0.4,0.2)$,
+locations $(0.5,0.5)$, and widths $(0.07,0.07)$. Three alternatives change
+only masses to $(0.6,0.2,0.2)$, the upper location to $0.7$, or the upper
+width to $0.14$. Each group supplies 1000 training and 2000 independent test
+observations per repetition. The location parameter and truncated coordinate
+mean are distinct; the position alternative changes the latter by about
+$0.189$.
+
+The joint fit estimates two mass logits (log probability ratios relative
+to the residual), two occupancy locations, and two
+normal widths, with origin, directions, coordinate scale, tangent noise,
+and residual law supplied. Two mass-only ablations fix either the reference
+kernels or the true group-specific kernels. This comparison isolates the
+consequence of fixing a kernel that changes between groups.
+
+
+
+The joint estimates are \MechMass{} for the mass contrast, \MechPosition{}
+for position, and \MechWidth{} for width, against generating contrasts
+$0.200$, $0.189$, and $0.0700$. Under the width-only alternative the true
+mass contrast is zero, yet fixed reference kernels produce
+\MechFixedSpurious{}. Joint estimation produces \MechJointSpurious{}
+(Figure~\ref{fig:mechanism}). The fixed-width model explains some increased
+transverse spread by lowering the fitted branch mass. All 300 selected SFD
+fits meet their optimizer stopping rule without parameter-bound contacts.
+
+\input{lead_result_figure.tex}
+
+Gaussian, GMM-4, GMM-8, and KDE controls are scored on test log density and
+the observable probability $\Pbb(X_2>0)$. Their components have no assigned
+branch labels, so they are compared on observable predictions; the kernel
+ablations compare estimates of the same latent mass. Scores in
+Appendix~\ref{app:controls} average all runs, including GMM fits with
+iteration-limit warnings.
+
+\subsection{Estimated Directions and Misspecified Noise}
+The four group laws are repeated with Gaussian arms at $\pm30^\circ$,
+overlapping arms at $\pm15^\circ$, and $\pm30^\circ$ arms with transverse
+Student-$t_5$ noise scaled to the same SD. Each condition has the same sample
+sizes and 25 repetitions. Fits use correct directions, rotate both by
+$5^\circ$, or estimate two angles from training coordinates. The
+learned-direction fit has eight parameters and retains the supplied origin,
+two-arm family, coordinate and tangent scales, and residual law.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth,clip]{figures/geometry_validation.pdf}
+\caption{Geometry and noise sensitivity under supplied, $5^\circ$-rotated
+or learned directions. Panels a--e show target contrasts and mass
+cross-effects; f shows angle RMSE in degrees. Dashed lines mark truth;
+bars give $\pm1.96$ Monte Carlo SEs over 25 repetitions. All fitted tubes
+are Gaussian, including those fitted to Student-$t_5$ noise.}
+\label{fig:geometry}
+\end{figure}
+
+The learned-angle reference RMSEs are \AngleGaussian{}, \AngleOverlap{},
+and \AngleHeavy{} degrees. Estimated width contrasts are \WidthGaussian{},
+\WidthOverlap{}, and \WidthHeavy{}, against $0.0700$. Under heavy-tailed
+noise, learning directions leaves a systematic width discrepancy under the
+Gaussian fitted family. Figure~\ref{fig:geometry} also shows the effects of
+overlap and direction error on mass contrasts. All 900 selected SFD fits
+meet their stopping rule without boundary contacts; selected GMM fits
+converge under the expanded budget.
+
+\paragraph{Parameter intervals.}
+\label{sec:intervals}
+A post-hoc calculation uses each saved fit's complete six- or eight-parameter
+information matrix, including angles when estimated. With learned directions
+and Gaussian noise, nominal 95\% Wald intervals cover generating mass,
+position, and width contrasts in \CovGaussianLearnedMass{},
+\CovGaussianLearnedPosition{}, and \CovGaussianLearnedWidth{} repetitions.
+For rotated directions with Student-$t_5$ noise, width-contrast coverage is
+\CovHeavyRotatedInfo{} with information covariance and
+\CovHeavyRotatedSand{} with sandwich covariance. The latter adjusts
+estimated variability, not misspecification of the fitted center. These
+parameter intervals are distinct from the Monte Carlo bars in
+Figure~\ref{fig:geometry}. Appendix~\ref{app:intervals} reports the full
+calculation, numerical checks, and uncertainty in the coverage counts.
+
+\FloatBarrier
+\input{revision_experiments.tex}
+
+\subsection{Known-Skeleton Weight Estimation}
+\label{sec:known-skeleton}
+Five specified laws use snowflake, stylized-face, maze, ECG-like, and
+torus-knot geometries. Each repetition provides 1000 training observations
+and 1000 independent test observations. EM estimates the component masses
+with the generating geometry, coordinate laws and noise kernels fixed;
+each tube integral uses 64 coordinate nodes. Figure~\ref{fig:known-skeleton-fitted}
+shows test log density, component-mass RMSE and component-label accuracy.
+The oracle uses the generating parameters with the same 64-node density
+evaluation. With geometry and noise supplied, this experiment isolates
+mass fitting at that resolution; it is not a grid-refinement study. Appendix~
+\ref{app:external-density-controls} gives classical-distribution and copula
+reference controls separately.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\linewidth,clip]{figures/known_skeleton_fitted.pdf}
+\caption{Weight-only SFD fitting on five supplied skeletons. Top: test log
+density for generic controls, fitted SFD and the oracle. Bottom: fitted
+component-mass RMSE and component-label accuracy. Bars show one Monte Carlo
+SE over 25 repetitions. The generating geometry and kernels are fixed;
+truth labels are used only for evaluation. GMM-16 and GMM-32 results are
+retained in the accompanying summary data.}
+\label{fig:known-skeleton-fitted}
+\end{figure}

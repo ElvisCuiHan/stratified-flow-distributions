@@ -7,23 +7,22 @@ The figure is a synthetic density illustration, not a photograph or an
 estimate of a real population distribution. Its construction is documented
 in the manuscript's figure-construction appendix.
 
-The synthetic face in Figure 5b and the additional 3D face example are
+The synthetic face in Figure 2b and the additional 3D face example are
 Doraemon-inspired. Generating them in code does not establish permission
 to license third-party character elements. No endorsement is implied.
 
 These affected elements are excluded from the author's CC BY 4.0 grant.
-No photographic or character-use permission was obtained, requested or
-paid for in preparing this replacement draft. Exclusion from CC BY is not
-a substitute for permission or another applicable public-use basis.
+No photographic or character-use permission is documented in this archive.
+Exclusion from CC BY is not a substitute for permission or another applicable
+public-use basis.
 
 Document styles
 
-The unmodified TMLR style distribution originates from:
+The historical TMLR style distribution originated from:
 https://github.com/JmlrOrg/tmlr-style-file
 The upstream Apache-2.0 LICENSE is preserved as LICENSE in this archive.
 
-The bundled fancyhdr.sty retains its LaTeX Project Public License
-1.3-or-later notice and Pieter van Oostrum copyright notice.
-The bundled tmlr.bst retains its LaTeX Project Public License notice and
-Patrick W Daly / Hal Daume III / modification credits. See the original
-file headers for the full notices and applicable terms.
+This Computational Statistics working source does not use TMLR style
+files. It uses sn-jnl.cls from the official Springer Nature December 2024
+template package, with its upstream LPPL notice preserved. Template source:
+https://www.springernature.com/gp/authors/campaigns/latex-author-support

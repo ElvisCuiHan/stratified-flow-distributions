@@ -1,0 +1,55 @@
+\begin{longtable}{@{}rrlrrrr@{}}
+\caption{Fixed-kernel targets over 200 repetitions per setting. Availability is the number of reported 95\% intervals; coverage is conditional on availability. Dashes omit recovery errors and intervals for population-unidentified targets.}\label{tab:revision-identification}\\
+\toprule $n$ & $\delta$ & Target & RMSE & Available & Covered & Boundary \\\midrule\endfirsthead
+\toprule $n$ & $\delta$ & Target & RMSE & Available & Covered & Boundary \\\midrule\endhead
+400 & 0 & $w_1+w_3$ & -- & 0 & -- & 0 \\
+400 & 0 & $w_1$ & -- & 0 & -- & 0 \\
+400 & 0 & $w_1+w_2$ & 0.0268 & 200 & 193/200 & 0 \\
+400 & 0.05 & $w_1+w_3$ & 0.2332 & 48 & 48/48 & 152 \\
+400 & 0.05 & $w_1$ & 0.2369 & 48 & 48/48 & 152 \\
+400 & 0.05 & $w_1+w_2$ & 0.0281 & 48 & 47/48 & 152 \\
+400 & 0.2 & $w_1+w_3$ & 0.1738 & 148 & 148/148 & 52 \\
+400 & 0.2 & $w_1$ & 0.1658 & 148 & 148/148 & 52 \\
+400 & 0.2 & $w_1+w_2$ & 0.0301 & 148 & 138/148 & 52 \\
+400 & 1 & $w_1+w_3$ & 0.0513 & 200 & 194/200 & 0 \\
+400 & 1 & $w_1$ & 0.0407 & 200 & 190/200 & 0 \\
+400 & 1 & $w_1+w_2$ & 0.0300 & 200 & 190/200 & 0 \\
+1600 & 0 & $w_1+w_3$ & -- & 0 & -- & 0 \\
+1600 & 0 & $w_1$ & -- & 0 & -- & 0 \\
+1600 & 0 & $w_1+w_2$ & 0.0148 & 200 & 190/200 & 0 \\
+1600 & 0.05 & $w_1+w_3$ & 0.2170 & 87 & 87/87 & 113 \\
+1600 & 0.05 & $w_1$ & 0.2155 & 87 & 87/87 & 113 \\
+1600 & 0.05 & $w_1+w_2$ & 0.0158 & 87 & 83/87 & 113 \\
+1600 & 0.2 & $w_1+w_3$ & 0.1134 & 194 & 188/194 & 6 \\
+1600 & 0.2 & $w_1$ & 0.1089 & 194 & 185/194 & 6 \\
+1600 & 0.2 & $w_1+w_2$ & 0.0136 & 194 & 185/194 & 6 \\
+1600 & 1 & $w_1+w_3$ & 0.0253 & 200 & 189/200 & 0 \\
+1600 & 1 & $w_1$ & 0.0204 & 200 & 195/200 & 0 \\
+1600 & 1 & $w_1+w_2$ & 0.0149 & 200 & 190/200 & 0 \\
+\bottomrule\end{longtable}
+\begin{table}[!htbp]\centering\small
+\caption{Joint curved-branch recovery: RMSE over 25 repetitions, with mass $\pi$, occupancy coefficients $\eta_1,\eta_2$, and width $\sigma$. The final columns are maximum training-query errors against 384-node evaluation at the same fitted parameters.}\label{tab:revision-curved}
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$\sigma_0$ & $M$ & $\pi$ & $\eta_1$ & $\eta_2$ & $\sigma$ & Log density & Mean score \\\midrule
+0.08 & 12 & 0.0119 & 0.076 & 0.160 & 0.0266 & 2.5e+00 & 3.5e-01 \\
+0.08 & 24 & 0.0114 & 0.077 & 0.153 & 0.0040 & 7.2e-01 & 9.0e-02 \\
+0.08 & 48 & 0.0110 & 0.077 & 0.153 & 0.0017 & 1.8e-02 & 2.1e-03 \\
+0.08 & 96 & 0.0110 & 0.077 & 0.153 & 0.0017 & 5.6e-08 & 1.3e-08 \\
+0.08 & 192 & 0.0110 & 0.077 & 0.153 & 0.0017 & 1.5e-12 & 1.4e-14 \\
+0.20 & 12 & 0.0128 & 0.092 & 0.159 & 0.0069 & 3.0e-01 & 3.2e-02 \\
+0.20 & 24 & 0.0127 & 0.091 & 0.158 & 0.0071 & 2.8e-03 & 2.9e-04 \\
+0.20 & 48 & 0.0127 & 0.091 & 0.158 & 0.0071 & 3.6e-09 & 6.7e-10 \\
+0.20 & 96 & 0.0127 & 0.091 & 0.158 & 0.0071 & 3.2e-13 & 8.8e-15 \\
+0.20 & 192 & 0.0127 & 0.091 & 0.158 & 0.0071 & 5.4e-13 & 1.5e-14 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!htbp]\centering\small
+\caption{Fully nested PBMC readouts on the same 25 outer cell splits. Parentheses give split standard deviations, not donor-level standard errors. $\Delta$ is paired test log loss relative to the GMM-membership readout.}\label{tab:revision-pbmc}
+\begin{tabular}{@{}lrrrr@{}}\toprule Readout & Log loss (SD) & AUROC & Balanced acc. & $\Delta$ \\\midrule
+Linear PCs & 0.2525 (0.0183) & 0.8600 & 0.5274 & +0.0985 \\
++ KDE density & 0.2509 (0.0168) & 0.8747 & 0.5294 & +0.0969 \\
++ SFD odds & 0.2034 (0.0276) & 0.9160 & 0.6801 & +0.0494 \\
++ GMM memberships & 0.1540 (0.0124) & 0.9535 & 0.8472 & +0.0000 \\
++ GMM + SFD & 0.1535 (0.0126) & 0.9520 & 0.8375 & -0.0005 \\
+Boosted PCs & 0.1598 (0.0167) & 0.9499 & 0.8253 & +0.0057 \\
+RBF PCs & 0.1535 (0.0140) & 0.9554 & 0.8313 & -0.0005 \\
+\bottomrule\end{tabular}\end{table}

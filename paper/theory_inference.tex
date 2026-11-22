@@ -1,86 +1,126 @@
 \section{Regular Likelihood Expansion and Contrast Tests}
 \label{app:regular-theory}
-This section proves Theorem~\ref{thm:regular-finite-sfd} for the whole
-estimated finite chart, rather than holding estimated noise or geometry
-fixed. The fixed component set and common support are part of its assumptions.
+Theorem~\ref{thm:regular-finite-sfd} applies to the whole estimated chart,
+including any fitted noise or geometry parameters. Unlike the fixed-kernel
+result, its information matrix includes all these estimated parameters.
+The component set and common support remain fixed under the following
+assumptions.
 
 \subsection{Conditions for Theorem~\ref{thm:regular-finite-sfd}}
 \label{app:regular-conditions}
-Let $X_1,\ldots,X_n$ be iid from $P_{\theta_0}$ in a finite-dimensional
-SFD family $p_\theta=dP_\theta/d\nu$. In an open neighborhood of the
-interior parameter $\theta_0$, assume:
+Let $X_1,\ldots,X_n$ be iid from $P_{\vtheta_0}$ in a finite-dimensional
+SFD family $p_\vtheta=dP_\vtheta/d\nu$. On a convex open neighborhood
+$N\subseteq\Theta$ of the interior parameter $\vtheta_0$, assume:
 \begin{enumerate}
 \item[\textup{(R1)}] The component set, atom supports, coordinate domains and effective
-support are fixed, with one common dominating measure $\nu$.
-\item[\textup{(R2)}] The chart is identifiable, active weights are bounded away from zero,
-and active Gaussian tube covariance eigenvalues have positive lower and
-finite upper bounds.
-\item[\textup{(R3)}] The log density is $C^3$ almost everywhere on its support, its first
-three derivatives have integrable local uniform envelopes, and derivatives
-pass through branch integrals and integration against $\nu$.
-\item[\textup{(R4)}] The score $U_0=\nabla\log p_{\theta_0}$ has finite, positive-definite
-information $I_0=\E_{\theta_0}(U_0U_0^\top)$.
-\item[\textup{(R5)}] An interior local likelihood maximizer $\hat\theta_n$ exists in this
-chart with probability tending to one and is consistent for $\theta_0$.
+support $\mathcal X_0$ are fixed:
+\[
+ P_\vtheta\ll\nu,\qquad
+ \{x:p_\vtheta(x)>0\}=\mathcal X_0\quad\nu\text{-a.e.},\quad\vtheta\in N.
+\]
+\item[\textup{(R2)}] For $\vtheta,\vtheta'\in N$, and fixed constants
+$\epsilon_\pi,\epsilon_\Sigma,C_\Sigma>0$,
+\[
+ p_\vtheta=p_{\vtheta'}\ (\nu\text{-a.e.})\Rightarrow\vtheta=\vtheta',
+ \qquad\pi_c(\vtheta)\ge\epsilon_\pi,\qquad
+ \epsilon_\Sigma I_d\preceq\Sigma_b(s;\vtheta)\preceq C_\Sigma I_d.
+\]
+The bounds hold for active components and Gaussian tubes, uniformly in $s$.
+\item[\textup{(R3)}] On $\mathcal X_0$, $\log p_\vtheta(x)$ is $C^3$ in
+$\vtheta$ for $\nu$-almost every $x$. There are envelopes $M_j$ with
+\[
+ \sup_{\vtheta\in N}\|\nabla^j\log p_\vtheta(x)\|\le M_j(x),\qquad
+ \E_{\vtheta_0}M_j(X)<\infty,\quad j=1,2,3.
+\]
+Differentiation commutes with branch integrals and integration against $\nu$.
+\item[\textup{(R4)}] For $U_0=\nabla\log p_{\vtheta_0}$,
+\[
+ \E_{\vtheta_0}\|U_0\|^2<\infty,\qquad
+ I_0=\E_{\vtheta_0}(U_0U_0^\top)\succ0.
+\]
+\item[\textup{(R5)}] With probability tending to one, $\hat\vtheta_n$ is an
+interior local likelihood maximizer, and $\hat\vtheta_n\to_p\vtheta_0$.
 \end{enumerate}
-Consistency in (R5) is a separate input, not a consequence of local
-smoothness. Data-selected topology, zero weights, moving singular supports
-and covariance collapse require separate arguments. Transfer from a
-numerical likelihood also needs score-error control at the root-$n$ scale
-(Appendix~\ref{app:numerical-theory}).
+Condition (R5) supplies consistency; conditions (R1)--(R4) control the
+local likelihood expansion. Data-selected topology, zero weights, moving
+singular supports and covariance collapse fall outside these conditions.
+For a numerically approximated likelihood, Appendix~\ref{app:numerical-theory}
+gives the score-error rate needed to retain the same limit.
 
 \subsection{Proof of the Regular Finite-SFD Likelihood Theorem}
 Write $P_nf=n^{-1}\sum_i f(X_i)$,
-$U_0(x)=\nabla\log p_{\theta_0}(x)$ and
-$H_0(x)=\nabla^2\log p_{\theta_0}(x)$. Differentiating normalization twice,
-using the permitted integration interchanges, gives
-\[
- \E_{\theta_0}U_0=0,\qquad
- \E_{\theta_0}H_0=-\E_{\theta_0}(U_0U_0^\top)=-I_0.
-\]
+$U_0(x)=\nabla\log p_{\vtheta_0}(x)$ and
+$H_0(x)=\nabla^2\log p_{\vtheta_0}(x)$. Thus $P_n$ is empirical averaging,
+$U_0(x)\in\R^p$ is the individual score, and
+$H_0(x)\in\R^{p\times p}$ is its log-density Hessian. The exact
+log likelihood is $\ell_n(\vtheta)=\sum_{i=1}^n\log p_\vtheta(X_i)$.
+\begin{proof}[Proof of Theorem~\ref{thm:regular-finite-sfd}]
+Differentiating $\int p_\vtheta\,d\nu=1$ twice gives
+\begin{align*}
+ 0&=\int\nabla p_{\vtheta_0}\,d\nu
+   =\int p_{\vtheta_0}U_0\,d\nu=\E_{\vtheta_0}U_0,\\
+ 0&=\int\nabla^2p_{\vtheta_0}\,d\nu
+   =\E_{\vtheta_0}(H_0+U_0U_0^\top),
+ \qquad\E_{\vtheta_0}H_0=-I_0.
+\end{align*}
 The finite information assumption gives the score central limit theorem,
-$\Delta_n=n^{-1/2}\sum_iU_0(X_i)\rightsquigarrow\Normal(0,I_0)$.
-For any fixed $M<\infty$, Taylor's theorem and the third-derivative envelope
-$M_3$ give, uniformly over $\|u\|\le M$,
 \[
- \ell_n(\theta_0+u/\sqrt n)-\ell_n(\theta_0)
- =u^\top\Delta_n+\tfrac12u^\top(P_nH_0)u+R_n(u),
- \qquad \sup_{\|u\|\le M}|R_n(u)|
-       \le C_Mn^{-1/2}P_nM_3=o_p(1).
+ \Delta_n=n^{-1/2}\sum_iU_0(X_i)\rightsquigarrow\Normal(0,I_0).
 \]
-Since $P_nH_0\to_p-I_0$, this is the uniform local quadratic expansion
+For any fixed radius $M<\infty$, Taylor's theorem and an integrable
+third-derivative envelope $M_3(x)$ give, uniformly over local directions
+$u\in\R^p$ with $\|u\|\le M$,
+\[
+ \begin{aligned}
+ \ell_n(\vtheta_0+u/\sqrt n)-\ell_n(\vtheta_0)
+ &=u^\top\Delta_n+\tfrac12u^\top(P_nH_0)u+R_n(u),\\
+ \sup_{\|u\|\le M}|R_n(u)|
+ &\le C_Mn^{-1/2}P_nM_3=o_p(1).
+ \end{aligned}
+\]
+Here $R_n(u)$ is the Taylor remainder and $C_M$ a finite constant depending
+on the radius. Since $P_nH_0\to_p-I_0$, this is the uniform local quadratic expansion
 \begin{equation}
- \ell_n(\theta_0+u/\sqrt n)-\ell_n(\theta_0)
+ \ell_n(\vtheta_0+u/\sqrt n)-\ell_n(\vtheta_0)
        =u^\top\Delta_n-\tfrac12u^\top I_0u+o_p(1).
  \label{eq:local-quadratic}
 \end{equation}
-Consistency and interiority give $\nabla\ell_n(\hat\theta_n)=0$ in a
-neighborhood of $\theta_0$ with probability tending to one. Use the
-segment-averaged Hessian, not a common scalar mean-value point:
+Consistency and interiority give $\nabla\ell_n(\hat\vtheta_n)=0$ in a
+neighborhood of $\vtheta_0$ with probability tending to one. Define the
+segment-averaged Hessian
 \[
  \overline H_n=\frac1n\int_0^1
-   \nabla^2\ell_n\{\theta_0+t(\hat\theta_n-\theta_0)\}\,dt.
+   \nabla^2\ell_n\{\vtheta_0+t(\hat\vtheta_n-\vtheta_0)\}\,dt.
 \]
 The fundamental theorem of calculus gives exactly
 \[
- 0=\Delta_n+\overline H_n\sqrt n(\hat\theta_n-\theta_0).
+ 0=\Delta_n+\overline H_n\sqrt n(\hat\vtheta_n-\vtheta_0).
 \]
-The third-derivative envelope bounds
-$\|\overline H_n-P_nH_0\|$ by a constant times
-$\|\hat\theta_n-\theta_0\|P_nM_3=o_p(1)$, so
-$\overline H_n\to_p-I_0$. Its inverse is bounded in probability.
-Inverting the score equation first establishes root-$n$ consistency, then
-the linear representation and Gaussian limit in
-Equation~\ref{eq:regular-limit}. Differentiability of $\psi$ gives
+The third-derivative envelope and consistency imply
 \[
- \sqrt n\{\psi(\hat\theta_n)-\psi(\theta_0)\}
- =\dot\psi(\theta_0)I_0^{-1}\Delta_n+o_p(1),
+ \|\overline H_n-P_nH_0\|
+ \le C\|\hat\vtheta_n-\vtheta_0\|P_nM_3=o_p(1),
+ \qquad\overline H_n\to_p-I_0.
 \]
-and hence the stated covariance. This proves the theorem.
+Here $C$ is a finite norm-dependent constant. Inverting the score equation,
+\[
+ \sqrt n(\hat\vtheta_n-\vtheta_0)
+ =-\overline H_n^{-1}\Delta_n
+ =I_0^{-1}\Delta_n+o_p(1)
+ \ \rightsquigarrow\ \Normal(0,I_0^{-1}).
+\]
+This also establishes the root-$n$ rate. Differentiability of $\psi$ gives
+\[
+ \sqrt n\{\psi(\hat\vtheta_n)-\psi(\vtheta_0)\}
+ =\dot\psi(\vtheta_0)I_0^{-1}\Delta_n+o_p(1),
+\]
+and hence the stated covariance.
+\end{proof}
 
 \subsection{Smooth Contrasts}
 For fixed component labels and coordinates, smooth targets include
-$\pi_b$, $\sum_{a\in A_0}\pi_a$, $\int sh_b(s)\,ds$ and
+$\pi_b$, $\sum_{a\in A_0}\pi_a$ for a fixed atom subset
+$A_0\subseteq\mathcal A$, $\int sh_b(s)\,ds$ and
 $\int\operatorname{tr}\{\Sigma_{\perp,b}(s)\}h_b(s)\,ds$ when their
 parameter derivatives exist. Independent group-specific fits can be combined
 in one product chart; contrast variances then add the group contributions.
@@ -90,39 +130,58 @@ Proposition~\ref{prop:coordinate-transport}.
 \begin{proposition}[Regular tests for SFD contrasts]
 \label{prop:regular-tests}
 Under Theorem~\ref{thm:regular-finite-sfd}, let
-$h:\Theta\to\R^q$ be $C^2$ near $\theta_0$ with full row-rank
-$A=\dot h(\theta_0)$, and suppose $h(\theta_0)=0$. Let a constrained
-local likelihood maximizer $\tilde\theta_n$ be consistent on this interior
-null manifold, and let $\hat V_n\to_p I_0^{-1}$. Then
+$h:\Theta\to\R^q$ be $C^2$ near $\vtheta_0$ with full row-rank
+$A=\dot h(\vtheta_0)$, and suppose $h(\vtheta_0)=0$. Let a constrained
+local likelihood maximizer $\tilde\vtheta_n$ be consistent on this interior
+null manifold, and let $\hat V_n\in\R^{p\times p}$ satisfy
+$\hat V_n\to_p I_0^{-1}$. The constraint Jacobian is $A\in\R^{q\times p}$.
+The Wald statistic $W_n$ and likelihood-ratio statistic $\Lambda_n$ satisfy
 \begin{align*}
- W_n&=n h(\hat\theta_n)^\top
-  \{\dot h(\hat\theta_n)\hat V_n\dot h(\hat\theta_n)^\top\}^{-1}
-   h(\hat\theta_n)\ \rightsquigarrow\ \chi_q^2,\\
- \Lambda_n&=2\{\ell_n(\hat\theta_n)-\ell_n(\tilde\theta_n)\}
+ W_n&=n h(\hat\vtheta_n)^\top
+  \{\dot h(\hat\vtheta_n)\hat V_n\dot h(\hat\vtheta_n)^\top\}^{-1}
+   h(\hat\vtheta_n)\ \rightsquigarrow\ \chi_q^2,\\
+ \Lambda_n&=2\{\ell_n(\hat\vtheta_n)-\ell_n(\tilde\vtheta_n)\}
                   \ \rightsquigarrow\ \chi_q^2.
 \end{align*}
 \end{proposition}
 \begin{proof}
-Put $B=AI_0^{-1}A^\top\succ0$. The delta method gives
-$\sqrt n h(\hat\theta_n)\rightsquigarrow\Normal(0,B)$, and the estimated
-middle covariance tends to $B$. Its quadratic form proves the Wald result.
+Put $B=AI_0^{-1}A^\top\succ0$ and
+$\widehat B_n=\dot h(\hat\vtheta_n)\hat V_n\dot h(\hat\vtheta_n)^\top$.
+The delta method and Slutsky's theorem give
+\[
+ \sqrt n h(\hat\vtheta_n)\rightsquigarrow\Normal(0,B),\qquad
+ \widehat B_n\to_p B,\qquad
+ W_n=\|B^{-1/2}\sqrt n h(\hat\vtheta_n)\|^2+o_p(1)
+       \rightsquigarrow\chi_q^2.
+\]
 
 For the likelihood ratio, the $C^2$ full-rank null is locally a smooth
 coordinate chart by the implicit function theorem. The same consistent
 local-score argument as above, restricted to that chart, yields root-$n$
 consistency of the constrained estimator. Its limiting tangent space is
-$\mathcal T=\{u:Au=0\}$. Let $z_n=I_0^{-1}\Delta_n$ and define its
+$\mathcal T=\{u\in\R^p:Au=0\}$. Let $z_n=I_0^{-1}\Delta_n$ and, for
+$z\in\R^p$, define its
 $I_0$-orthogonal projection
 \[
  P_{\mathcal T}z=z-I_0^{-1}A^\top B^{-1}Az.
 \]
-Completing the square in Equation~\ref{eq:local-quadratic} shows that its
-unrestricted and constrained maximizers are respectively $z_n$ and
-$P_{\mathcal T}z_n$, up to $o_p(1)$. Root-$n$ consistency allows the
-uniform compact expansion to be evaluated at both random maximizers.
-Twice their quadratic maximum difference is therefore
+The quadratic part of Equation~\ref{eq:local-quadratic} is
 \[
- \Lambda_n=(Az_n)^\top B^{-1}(Az_n)+o_p(1).
+ u^\top\Delta_n-\tfrac12u^\top I_0u
+ =\tfrac12z_n^\top I_0z_n
+  -\tfrac12(u-z_n)^\top I_0(u-z_n).
+\]
+It is maximized at $z_n$ without constraints and at $P_{\mathcal T}z_n$
+on $\mathcal T$. The consistent local-score expansions give
+\[
+ \sqrt n(\hat\vtheta_n-\vtheta_0)=z_n+o_p(1),\qquad
+ \sqrt n(\tilde\vtheta_n-\vtheta_0)=P_{\mathcal T}z_n+o_p(1).
+\]
+Root-$n$ consistency permits evaluation of the uniform compact expansion at
+both estimators. Therefore
+\[
+ \Lambda_n=(z_n-P_{\mathcal T}z_n)^\top I_0(z_n-P_{\mathcal T}z_n)+o_p(1)
+          =(Az_n)^\top B^{-1}(Az_n)+o_p(1).
 \]
 Since $Az_n\rightsquigarrow\Normal(0,B)$, this tends to $\chi_q^2$.
 \end{proof}
@@ -135,10 +194,14 @@ covariance limits.
 
 \paragraph{Misspecification and penalties.}
 For a consistent interior estimator targeting a regular population optimum
-$\theta_*$ under a possibly misspecified law, an analogous centered-score
+$\vtheta_*$ under a possibly misspecified law, an analogous centered-score
 expansion gives covariance $H^{-1}JH^{-\top}$, where
-$H=-\E\nabla^2\log p_{\theta_*}(X)$ and
-$J=\E\{U_{\theta_*}(X)U_{\theta_*}(X)^\top\}$. This requires the
+$H=-\E\nabla^2\log p_{\vtheta_*}(X)$ and
+$J=\E\{U_{\vtheta_*}(X)U_{\vtheta_*}(X)^\top\}$, with
+$U_{\vtheta_*}(x)=\left.\nabla_\vtheta\log p_\vtheta(x)\right|_{\vtheta=\vtheta_*}$.
+Expectations here use the data-generating law, and
+$H,J\in\R^{p\times p}$ are population matrices, not the sample matrices
+in Appendix~\ref{app:intervals}. This requires the
 corresponding smoothness, nonsingularity and central-limit assumptions at
 that target. A penalty with gradient $o_p(\sqrt n)$ and Hessian $o_p(n)$
 locally leaves the first-order limit unchanged. A non-negligible penalty

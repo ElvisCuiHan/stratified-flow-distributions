@@ -4,17 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flowdistribution"
-version = "0.1.0"
+version = "0.2.0"
 description = "Stratified probability laws and reproducible mixed-support density experiments"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "Elvis Han Cui"}]
+authors = [{name = "Elvis Han Cui"}, {name = "Yuhan Evelyn Pan"}]
 dependencies = ["numpy>=1.23", "scipy>=1.10"]
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.7"]
-reproduce = ["numpy>=1.23,<2", "scipy>=1.10,<1.14", "matplotlib>=3.7", "scikit-learn>=1.4,<1.5", "Pillow>=10", "scikit-image>=0.22", "pypdf>=4"]
+reproduce = ["numpy>=1.23,<2", "scipy>=1.10,<1.14", "matplotlib>=3.7", "scikit-learn>=1.4,<1.5", "pandas>=2,<3", "Pillow>=10", "scikit-image>=0.22", "pypdf>=4"]
 test = ["pytest>=7"]
 
 [project.urls]

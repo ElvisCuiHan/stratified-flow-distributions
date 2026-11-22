@@ -7,34 +7,53 @@ are latent and need not partition the observed space.
 
 \begin{proposition}[Normalization and latent construction]
 \label{prop:normalization}
-The SFD law is the marginal of the following construction: draw a component
-$Z$ with probabilities $\pi_c$; given an atom, set $X=\xi_a$; given a branch,
-draw $S$ with density $h_b$ and then $X\sim K_b(\cdot\mid S)$; given a
-residual, draw $X$ with density $q_r$. In particular, $P_\theta(\mathcal X)=1$.
+The hierarchy
+\[
+ \Pbb(Z=c)=\pi_c,\qquad
+ \begin{cases}
+ X=\xi_a &\text{if }Z=a,\\
+ S\sim h_b(s)\,ds,\quad X\mid S=s\sim K_b(\cdot\mid s)
+    &\text{if }Z=b,\\
+ X\sim q_r(x)\,dx &\text{if }Z=r
+ \end{cases}
+\]
+has marginal law $\mathcal L(X)=P_\vtheta$, with
+$P_\vtheta(\mathcal X)=1$. Here $\mathcal L(X)$ denotes the law of $X$.
 \end{proposition}
 \begin{proof}
-Each branch integral is a measure: for disjoint measurable sets,
-monotone convergence passes their sum through the nonnegative kernel
-integral. It has total mass $\int h_b(s)K_b(\mathcal X\mid s)\,ds=1$.
-The finite nonnegative mixture therefore has total mass $\sum_c\pi_c=1$.
-Conditioning the stated latent construction on $Z$ gives exactly its
-probability on every measurable set, proving equality of laws.
+For $P_b(A)=\int h_b(s)K_b(A\mid s)\,ds$ and disjoint measurable
+$A_1,A_2,\ldots$, monotone convergence gives
+\[
+ P_b\Bigl(\bigcup_{j\ge1}A_j\Bigr)
+ =\int h_b(s)\sum_{j\ge1}K_b(A_j\mid s)\,ds
+ =\sum_{j\ge1}P_b(A_j),\qquad
+ P_b(\mathcal X)=\int h_b(s)\,ds=1.
+\]
+The atom and residual laws also have unit mass. Conditioning on $Z$ yields
+\[
+ \Pbb(X\in A)=\sum_{c\in\mathcal K}\pi_cP_c(A)=P_\vtheta(A),
+ \qquad P_\vtheta(\mathcal X)=\sum_c\pi_c=1.
+\]
 \end{proof}
 
 \begin{proposition}[Mixed-density evaluation]
 \label{prop:mixed-density}
-For fixed atom locations and fixed exact branch maps, a common reference is
+Fix the atom locations and exact branch maps, and suppose every other
+branch law is dominated by $\lambda_d$. A common reference is
 \[
  \nu=\lambda_d+\sum_a\delta_{\xi_a}
             +\sum_{b\in\mathcal B_{\mathrm{ex}}}(\gamma_b)_\#ds,
 \]
-where $ds$ is restricted to the finite-volume coordinate domain. If $P_c$
+where $\lambda_d$ is ambient Lebesgue measure,
+$\mathcal B_{\mathrm{ex}}$ indexes exact branches, and $ds$ is restricted
+to each finite-volume coordinate domain. If $P_c$
 denotes each normalized component law, then
 \[
- p_\theta=\sum_c\pi_c\frac{dP_c}{d\nu}.
+ p_\vtheta=\sum_c\pi_c\frac{dP_c}{d\nu}.
 \]
-For a continuous component with Lebesgue density $g_c$, its common-reference
-density is $g_c\rho$, where $\rho=d\lambda_d/d\nu$. For an injective exact
+For a continuous component with Lebesgue density $g_c^{\mathrm{Leb}}$,
+its common-reference density is $g_c=g_c^{\mathrm{Leb}}\rho$, where
+$\rho=d\lambda_d/d\nu$. For an injective exact
 branch, put $\nu_{\Gamma,b}=(\gamma_b)_\#ds$. Its contribution is
 \[
  \pi_b h_b\{\gamma_b^{-1}(x)\}
@@ -43,14 +62,26 @@ branch, put $\nu_{\Gamma,b}=(\gamma_b)_\#ds$. Its contribution is
 Thus overlapping reference contributions must be converted before addition.
 \end{proposition}
 \begin{proof}
-The branch reference measures are finite and their finite sum with Lebesgue
-measure is sigma-finite. A coordinate null set has zero probability under
-$h_b(s)ds$, so its pushforward probability is dominated by its pushforward
-reference. All components are therefore dominated by $\nu$. Linearity of
-the Radon--Nikodym derivative gives the mixture formula; its chain rule gives
-the continuous and injective-branch expressions. In particular, a continuous
-density contributes zero mass at an exact atom, even if its Lebesgue density
-there is positive.
+For each exact branch,
+$\nu_{\Gamma,b}(\mathcal X)=\int_{\mathcal S_b}ds<\infty$; hence $\nu$ is
+sigma-finite. For measurable $A$,
+\[
+ \nu_{\Gamma,b}(A)=0
+ \ \Longrightarrow\ \int_{\gamma_b^{-1}(A)}ds=0
+ \ \Longrightarrow\ P_b(A)=\int_{\gamma_b^{-1}(A)}h_b(s)\,ds=0.
+\]
+Thus $P_b\ll\nu_{\Gamma,b}\ll\nu$, while atoms and Lebesgue-dominated
+components are also dominated by $\nu$. Linearity and the chain rule give
+\[
+ \frac{dP_\vtheta}{d\nu}=\sum_c\pi_c\frac{dP_c}{d\nu},\qquad
+ \frac{dP_c}{d\nu}
+ =\frac{dP_c}{d\lambda_d}\frac{d\lambda_d}{d\nu}
+ \quad(P_c\ll\lambda_d).
+\]
+For an injective branch,
+$dP_b/d\nu_{\Gamma,b}=h_b\circ\gamma_b^{-1}$, followed by the same
+chain rule. At an exact atom $\xi_a$, $\lambda_d\{\xi_a\}=0$ and
+$\nu\{\xi_a\}>0$, so $(d\lambda_d/d\nu)(\xi_a)=0$.
 \end{proof}
 
 For a regular immersion of intrinsic dimension $m_b$ with finite preimages,
@@ -60,28 +91,38 @@ the area formula gives, at almost every point of its image,
    =\sum_{s:\gamma_b(s)=x}\frac{h_b(s)}{J_b(s)},\qquad
  J_b(s)=\sqrt{\det\{D\gamma_b(s)^\top D\gamma_b(s)\}}>0.
 \]
-Relative to the branch's own pushforward reference, the density is the ratio
+Here $D\gamma_b(s)\in\R^{d\times m_b}$ is the map's Jacobian,
+$J_b(s)$ its volume expansion factor, and $\mathcal H^{m_b}$ the
+$m_b$-dimensional Hausdorff measure. Relative to the branch's own pushforward reference, the density is the ratio
 of this sum to $\sum_{s:\gamma_b(s)=x}1/J_b(s)$, not the unweighted sum of
 coordinate densities. The common-reference conversion still applies.
 
 \subsection{Expectation, Moments and Covariance}
-For completeness, Proposition~\ref{prop:expectation} follows first for
-nonnegative $g$ by conditioning on $Z$, then $S$, and using Tonelli's theorem.
-For integrable signed $g$, apply the same argument to $g^+$ and $g^-$ and
-subtract. This proves the full identity without a Lebesgue-only assumption.
+\begin{proof}[Proof of Proposition~\ref{prop:expectation}]
+For $g\ge0$, Tonelli's theorem and the hierarchy above give
+\[
+ \E_\vtheta g(X)=\sum_c\pi_c\E\{g(X)\mid Z=c\},\qquad
+ \E\{g(X)\mid Z=b\}
+   =\int h_b(s)\int g(x)K_b(dx\mid s)\,ds.
+\]
+The atom and residual conditional expectations are $g(\xi_a)$ and
+$\int gq_r\,dx$. For signed integrable $g$, apply these identities to
+$g^+=\max(g,0)$ and $g^-=\max(-g,0)$, then use
+$g=g^+-g^-$ and $\E_\vtheta g^\pm<\infty$.
+\end{proof}
 
-In the Gaussian-tube case, whenever the second moments exist,
+In the Gaussian-tube case, let $\vmean\in\R^d$ be the mean vector. Whenever the second moments exist,
 \begin{align*}
- \mu=\E_\theta X
+ \vmean=\E_\vtheta X
  &=\sum_a\pi_a\xi_a+\sum_b\pi_b\int h_b(s)\gamma_b(s)\,ds
                          +\sum_r\pi_r\E_{q_r}X,\\
- \E_\theta(XX^\top)
+ \E_\vtheta(XX^\top)
  &=\sum_a\pi_a\xi_a\xi_a^\top
    +\sum_b\pi_b\int h_b(s)
-       \{\gamma_b(s)\gamma_b(s)^\top+\Sigma_b(s)\}\,ds
-   +\sum_r\pi_r\E_{q_r}(XX^\top).
+       \{\gamma_b(s)\gamma_b(s)^\top+\Sigma_b(s)\}\,ds\\
+ &\quad+\sum_r\pi_r\E_{q_r}(XX^\top).
 \end{align*}
-The covariance is $\E_\theta(XX^\top)-\mu\mu^\top$. A branch covariance
+The covariance is $\E_\vtheta(XX^\top)-\vmean\vmean^\top$. A branch covariance
 therefore separates variation of $\gamma_b(S)$ from the average conditional
 noise covariance $\int h_b(s)\Sigma_b(s)\,ds$. If the component moment
 generating functions and the following integrals are finite near the origin,
@@ -91,17 +132,30 @@ generating functions and the following integrals are finite near the origin,
    e^{t^\top\gamma_b(s)+t^\top\Sigma_b(s)t/2}\,ds
  +\sum_r\pi_r M_{q_r}(t).
 \]
-Both formulas are choices of $g$ in the master identity.
+Here $t\in\R^d$ is the transform argument,
+$M_X(t)=\E_\vtheta e^{t^\top X}$, and
+$M_{q_r}(t)=\E_{q_r}e^{t^\top X}$ are moment generating functions.
+These formulas apply the master identity coordinatewise for moments and
+with $g(x)=e^{t^\top x}$ for the transform.
 
 \subsection{Marginal and Conditional Laws}
-Let $J$ be a nonempty proper subset of coordinate indices, put $Y=X_{-J}$,
-and write $T_J$ for projection onto $X_J$.
+Marginalization retains the component masses and projects each component
+law. Conditioning instead updates the component weights and, on a branch,
+the distribution of its latent coordinate. The Gaussian formulas below
+use the standard multivariate normal identities
+\citep[Chapter~45]{kotz2000continuous}.
+
+Let $J$ be a nonempty proper subset of $\{1,\ldots,d\}$, write $-J$ for
+its complement, put $Y=X_{-J}\in\R^{d-|J|}$, and write $T_J$ for
+projection onto $X_J\in\R^{|J|}$. Subscripts $J,L$ select vector entries
+or matrix blocks; for example $\Sigma_{b,J,L}$ uses rows $J$ and columns
+$L$. Let $Q_r(dx)=q_r(x)dx$ be the residual law.
 
 \begin{proposition}[Marginal law]
 \label{prop:marginal}
 For arbitrary SFD kernels,
 \[
- (T_J)_\#P_\theta
+ (T_J)_\#P_\vtheta
   =\sum_a\pi_a\delta_{\xi_{a,J}}
     +\sum_b\pi_b\int h_b(s)(T_J)_\#K_b(\cdot\mid s)\,ds
     +\sum_r\pi_r(T_J)_\#Q_r.
@@ -111,15 +165,29 @@ $\Normal(\gamma_{b,J}(s),\Sigma_{b,JJ}(s))$. Exact branches instead use
 their projected pushforward laws, which may change dimension or acquire atoms.
 \end{proposition}
 \begin{proof}
-Evaluate the original law on $T_J^{-1}(A)$ for a measurable set $A$.
-Projection commutes with the finite sum and nonnegative kernel integral.
-The Gaussian assertion is the marginal formula for a multivariate normal.
+For measurable $A\subseteq\R^{|J|}$,
+\begin{align*}
+ (T_J)_\#P_\vtheta(A)
+ &=P_\vtheta\{T_J^{-1}(A)\}\\
+ &=\sum_a\pi_a\mathbf 1_A(\xi_{a,J})
+   +\sum_b\pi_b\int h_b(s)K_b\{T_J^{-1}(A)\mid s\}\,ds
+   +\sum_r\pi_rQ_r\{T_J^{-1}(A)\}.
+\end{align*}
+For a Gaussian slice and $t\in\R^{|J|}$, its projected characteristic
+function is
+\[
+ \E\{e^{\mathrm i t^\top X_J}\mid Z=b,S=s\}
+ =\exp\{\mathrm i t^\top\gamma_{b,J}(s)
+              -t^\top\Sigma_{b,JJ}(s)t/2\},
+\]
+which identifies the asserted normal law; $\mathrm i^2=-1$.
 \end{proof}
 
 \begin{proposition}[Gaussian branch conditional law]
 \label{prop:gaussian-conditional}
 For a full-rank Gaussian branch kernel, conditional on $(Z=b,S=s,Y=y)$,
-$X_J$ is Gaussian with mean and covariance
+$X_J$ is Gaussian with mean $m_{J\mid-J,b}(s;y)\in\R^{|J|}$ and
+covariance $V_{J\mid-J,b}(s)\in\R^{|J|\times|J|}$ given by
 \begin{align*}
  m_{J\mid-J,b}(s;y)
  &=\gamma_{b,J}(s)+\Sigma_{b,J,-J}(s)\Sigma_{b,-J,-J}(s)^{-1}
@@ -130,9 +198,21 @@ $X_J$ is Gaussian with mean and covariance
 \end{align*}
 \end{proposition}
 \begin{proof}
-Positive definiteness makes the conditioning covariance block invertible.
-Completing the square in the joint Gaussian density gives the displayed
-mean and Schur-complement covariance.
+Fix $b,s$ and suppress these indices. Set
+$B=\Sigma_{J,-J}\Sigma_{-J,-J}^{-1}$ and
+$R=X_J-\gamma_J-B(Y-\gamma_{-J})$. Positive definiteness gives
+$\Sigma_{-J,-J}\succ0$ and
+\[
+ \E R=0,\qquad
+ \operatorname{Cov}(R,Y)=\Sigma_{J,-J}-B\Sigma_{-J,-J}=0,\qquad
+ \operatorname{Cov}(R)=V_{J\mid-J}.
+\]
+The jointly Gaussian pair $(R,Y)$ therefore satisfies $R\perp Y$.
+Since $X_J=\gamma_J+B(Y-\gamma_{-J})+R$,
+\[
+ \mathcal L(X_J\mid Y=y,Z=b,S=s)
+   =\Normal\{\gamma_J+B(y-\gamma_{-J}),V_{J\mid-J}\}.
+\]
 \end{proof}
 
 \begin{proposition}[Full conditional mixture]
@@ -140,15 +220,20 @@ mean and Schur-complement covariance.
 Choose a common projected reference $\nu_{-J}$ that dominates the projected
 component laws and, for each regularized branch, its projected slice laws.
 Let $g_{a,-J}$, $g_{b,-J}(y\mid s)$ and $g_{r,-J}$ be their densities
-relative to this same reference, and let $p_{\theta,-J}$ be the total density.
-For $P_{\theta,-J}$-almost every $y$ with positive density, put
+relative to this same reference, and let $p_{\vtheta,-J}$ be the total density.
+For $P_{\vtheta,-J}$-almost every $y$ with positive density, put
 \[
- \tau_a(y)=\frac{\pi_a g_{a,-J}(y)}{p_{\theta,-J}(y)},\qquad
- \tau_b(s\mid y)=\frac{\pi_bh_b(s)g_{b,-J}(y\mid s)}{p_{\theta,-J}(y)},
+ \tau_a(y)=\frac{\pi_a g_{a,-J}(y)}{p_{\vtheta,-J}(y)},\qquad
+ \tau_b(s\mid y)=\frac{\pi_bh_b(s)g_{b,-J}(y\mid s)}{p_{\vtheta,-J}(y)},
  \qquad
- \tau_r(y)=\frac{\pi_r g_{r,-J}(y)}{p_{\theta,-J}(y)}.
+ \tau_r(y)=\frac{\pi_r g_{r,-J}(y)}{p_{\vtheta,-J}(y)}.
 \]
-For regularized branches and exact atoms, the full conditional law is
+Here $P_{\vtheta,-J}$ is the marginal law of $Y$; $\tau_a$ and $\tau_r$
+are posterior component probabilities, while $\tau_b(s\mid y)$ is the
+joint posterior density of branch $b$ and its coordinate. Let
+$K_{b,J\mid-J}$ and $Q_{r,J\mid-J}$ denote the corresponding component
+conditional laws of $X_J$. For a measurable $A\subseteq\R^{|J|}$,
+regularized branches and exact atoms give the full conditional law
 \begin{align*}
  \Pbb(X_J\in A\mid Y=y)
  &=\sum_a\tau_a(y)\mathbf 1_A(\xi_{a,J})\\
@@ -156,23 +241,44 @@ For regularized branches and exact atoms, the full conditional law is
        K_{b,J\mid-J}(A\mid s,y)\,ds
        +\sum_r\tau_r(y)Q_{r,J\mid-J}(A\mid y).
 \end{align*}
-For Gaussian tubes the branch conditional is given by
+The scalar indicator $\mathbf 1_A(x)$ equals one if $x\in A$ and zero
+otherwise. For Gaussian tubes the branch conditional is given by
 Proposition~\ref{prop:gaussian-conditional}. Exact branches whose slice laws
 lack common domination use a posterior coordinate measure obtained by
 disintegration, rather than the displayed density relative to $ds$.
 \end{proposition}
 \begin{proof}
-Disintegrate the joint latent-observed law with respect to $Y$. The three
-Bayes numerators are its atom, branch-coordinate and residual contributions;
-their sum/integral is $p_{\theta,-J}$. They therefore normalize to one.
-Integrating each component's conditional law against these posterior weights
-gives the assertion. The exceptional set is projected-law null, as required
-for regular conditional distributions.
+The marginal density is
+\[
+ p_{\vtheta,-J}(y)=\sum_a\pi_a g_{a,-J}(y)
+   +\sum_b\pi_b\int h_b(s)g_{b,-J}(y\mid s)\,ds
+   +\sum_r\pi_r g_{r,-J}(y).
+\]
+Consequently,
+$\sum_a\tau_a(y)+\sum_b\int\tau_b(s\mid y)ds+\sum_r\tau_r(y)=1$.
+Denote the proposed conditional probability of $A$ by $H(A\mid y)$.
+For every measurable $B\subseteq\R^{d-|J|}$, cancellation of the common
+denominator and component disintegration give
+\begin{align*}
+ \int_B H(A\mid y)P_{\vtheta,-J}(dy)
+ &=\sum_a\pi_a\mathbf 1_A(\xi_{a,J})\mathbf 1_B(\xi_{a,-J})\\
+ &\quad+\sum_b\pi_b\int h_b(s)
+     K_b\{X_J\in A,Y\in B\mid s\}\,ds\\
+ &\quad+\sum_r\pi_rQ_r\{X_J\in A,Y\in B\}\\
+ &=\Pbb(X_J\in A,Y\in B).
+\end{align*}
+This is the defining identity of a regular conditional law. For an exact
+branch without slice domination, replace
+$\tau_b(s\mid y)ds$ by the disintegrated measure
+$\Pbb(Z=b,S\in ds\mid Y=y)$; the same identity applies.
 \end{proof}
 
 For Gaussian slices under a mixed projected reference,
-$g_{b,-J}(y\mid s)=\phi_{d-|J|}\{y;\gamma_{b,-J}(s),
-\Sigma_{b,-J,-J}(s)\}\rho_{-J}(y)$, with
+\[
+ g_{b,-J}(y\mid s)=\phi_{d-|J|}\{y;\gamma_{b,-J}(s),
+ \Sigma_{b,-J,-J}(s)\}\rho_{-J}(y),
+\]
+with
 $\rho_{-J}=d\lambda_{d-|J|}/d\nu_{-J}$. That conversion also applies to
 continuous residuals. Conditional simulation uses $\tau_b(s\mid y)$,
 whereas full-observation EM uses $\tau_b(s\mid x)$; they condition on
@@ -180,33 +286,79 @@ different observations.
 
 \subsection{Special-Case Embeddings}
 \label{app:special-cases}
+The following restrictions locate familiar distributions and estimators
+inside the SFD law. In particular, the finite atom layer includes
+finite-support multivariate distributions, such as a multinomial law with
+a fixed trial count \citep{johnson1997discrete}. Countably infinite atomic
+support would require extending the finite construction used here.
+
 \begin{proposition}[Special-case status]
 \label{prop:special-cases}
-The following restrictions give exact equalities of laws or estimators.
+The following restrictions give exact equalities of laws or estimators;
+all displayed densities are normalized and inactive masses are zero.
 \begin{enumerate}
-\item Atoms alone give finite discrete distributions. An atom and a specified
-continuous residual give the corresponding atom-inflated mixture.
-\item Residual-only SFDs contain normal, product, heavy-tailed and finite
-Gaussian-mixture laws by choosing the corresponding normalized $q_r$.
-\item A residual-only mixture of $n$ fixed data-centered Gaussian kernels
-with weights $1/n$ is exactly that KDE estimator.
-\item One Gaussian tube gives Proposition~\ref{prop:single-tube}; specified
-multiple tubes give mixtures of those laws. A Gaussian factor-analyzer
-distribution enters as its integrated residual Gaussian density.
-\item Exact kernels $\delta_{\gamma_b(s)}$ give coordinate-pushforward
-laws under an intrinsic or mixed reference, not ambient Lebesgue densities.
-\item A specified copula density with its marginal densities can be chosen
-as a residual law. This does not identify SFD itself as a copula construction.
+\item Finite discrete and atom-inflated laws:
+\[
+ P=\sum_{a\in\mathcal A}\pi_a\delta_{\xi_a},\qquad
+ P=\pi\delta_\xi+(1-\pi)q(x)\,dx,\quad 0\le\pi\le1.
+\]
+\item Residual-only laws:
+\[
+ p=q,\qquad q(x)=\phi_d(x;\mu,\Sigma)
+ \ \text{or}\ \prod_{j=1}^d f_j(x_j),\qquad
+ p(x)=\sum_{r\in\mathcal R}\pi_r\phi_d(x;\mu_r,\Sigma_r).
+\]
+Here $q$ may also be any normalized heavy-tailed density, and $f_j$ are
+univariate densities.
+\item Gaussian KDE with fixed centers $x_1,\ldots,x_n$ and kernel covariance
+$H\succ0$:
+\[
+ q_r(x)=\phi_d(x;x_r,H),\quad\pi_r=1/n
+ \quad\Longrightarrow\quad
+ p(x)=\hat p_H(x)=n^{-1}\sum_{r=1}^n\phi_d(x;x_r,H).
+\]
+\item Gaussian tubes and factor-analyzer marginals:
+\[
+ p(x)=\sum_b\pi_b\int h_b(s)\phi_d\{x;\gamma_b(s),\Sigma_b(s)\}\,ds,
+ \qquad q(x)=\phi_d(x;\mu,\Lambda\Lambda^\top+\Psi),
+\]
+where $\Lambda\in\R^{d\times k}$ is a loading matrix and
+$\Psi\in\R^{d\times d}$ is positive definite. One tube is
+Proposition~\ref{prop:single-tube}.
+\item Exact branches, with $\pi_b=1$:
+\[
+ K_b(dx\mid s)=\delta_{\gamma_b(s)}(dx)
+ \quad\Longrightarrow\quad P=(\gamma_b)_\#\{h_b(s)ds\}.
+\]
+This law uses its intrinsic or mixed reference.
+\item A specified copula density $c$ and continuous marginal distribution
+functions $F_j$ with densities $f_j$ give a residual law
+\[
+ q(x)=c\{F_1(x_1),\ldots,F_d(x_d)\}\prod_{j=1}^d f_j(x_j).
+\]
 \end{enumerate}
 A learned metric or temporal/path-functional model is an adjacent connection
 until its extra structure is explicitly included in a normalized kernel or
 dynamic extension.
 \end{proposition}
 \begin{proof}
-Set inactive weights to zero and substitute the stated component laws in
-Definition~\ref{def:sfd}. Each retained law is normalized. The KDE assertion
-holds conditional on its chosen centers and bandwidth; it is an estimator
-equality, not an additional parametric generating model. The pushforward
-case is interpreted using Proposition~\ref{prop:mixed-density}. Extra
-metric or temporal structure is not implied by a static mixture restriction.
+For a single retained residual $r$, $\pi_r=1$ gives
+$P_\vtheta(A)=\int_Aq_r(x)dx$. Finite residual mixtures, atom mixtures
+and KDE follow by the same substitution in Equation~\ref{eq:law}.
+For independent $V\sim\Normal(0,I_k)$ and
+$\varepsilon\sim\Normal(0,\Psi)$,
+\[
+ \mu+\Lambda V+\varepsilon\sim\Normal(\mu,\Lambda\Lambda^\top+\Psi),
+ \qquad
+ \int h_b(s)\delta_{\gamma_b(s)}(A)\,ds
+   =\int_{\gamma_b^{-1}(A)}h_b(s)\,ds.
+\]
+These give the factor-analyzer and exact-branch cases. Finally, the marginal
+probability transform gives
+\[
+ \int_{\R^d}c\{F_1(x_1),\ldots,F_d(x_d)\}\prod_j f_j(x_j)\,dx
+ =\int_{[0,1]^d}c(u)\,du=1.
+\]
+The KDE equality conditions on its centers and covariance; the exact-branch
+density uses Proposition~\ref{prop:mixed-density}.
 \end{proof}

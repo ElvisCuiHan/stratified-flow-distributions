@@ -1,0 +1,99 @@
+\section{Identification and Fixed-Stratum Inference}
+\label{sec:identification}
+Two parameter settings can produce the same observed distribution.
+Identification asks whether the probability quantity of interest is
+nevertheless the same under both settings. We first hold the kernels fixed
+and study branch totals, then state the regular likelihood result for
+jointly estimated parameters.
+
+\subsection{Identification of a Grouped Mass}
+Fix $K$ normalized kernel densities $f_1,\ldots,f_K$ relative to $\nu$
+and their grouping. Let $\vweight\in\R^K$ be an interior simplex weight vector,
+so $w_j>0$ and $\sum_{j=1}^K w_j=1$. Write $p_{\vweight}=\sum_jw_jf_j$ and
+$T_\vtarget(\vweight)=\vtarget^\top \vweight$ for fixed coefficient vector $\vtarget\in\R^K$.
+For a branch mass, $\zeta_j$ is one on assigned nodes and zero elsewhere.
+Here $w_j$ is a mixture probability, whereas $w_{bm}$ in
+Section~\ref{sec:learning} is an integration weight.
+With $\mathbf{1}$ the $K$-vector of ones, define the likelihood-null directions
+\begin{equation}
+ \mathcal V_0=\{v\in\R^K:\ \mathbf{1}^\top v=0,
+                  \textstyle\sum_jv_jf_j=0\ \nu\text{-a.e.}\}.
+ \label{eq:nullspace}
+\end{equation}
+Each direction in $\mathcal V_0$ redistributes weight without changing the
+observed density. An identifiable target must be unchanged by every such
+redistribution.
+\begin{proposition}[Fixed-kernel grouped target]
+\label{prop:identification}
+In free coordinates $(w_1,\ldots,w_{K-1})$, let $U$ be the score,
+$I_{\vweight}=\E_{\vweight}(UU^\top)$ its Fisher information, and
+$\vbeta_{\vtarget}$ the gradient of $T_\vtarget$; both vectors have dimension
+$K-1$, and expectation is under $p_{\vweight}$.
+On the interior simplex,
+\[
+ T_\vtarget\text{ is identified}
+ \ \Longleftrightarrow\ \vtarget\perp\mathcal V_0
+ \ \Longleftrightarrow\ \vbeta_{\vtarget}\in\operatorname{range}(I_{\vweight}).
+\]
+Every centered square-integrable influence function $\phi$ with
+$\E_{\vweight}(\phi U)=\vbeta_{\vtarget}$ obeys
+\begin{equation}
+\E_{\vweight}(\phi^2)\ge\vbeta_{\vtarget}^\top I_{\vweight}^+\vbeta_{\vtarget},
+ \label{eq:bound}
+\end{equation}
+where $I_{\vweight}^+$ is the Moore-Penrose pseudoinverse.
+Appendix~\ref{app:proof} gives the coordinate formulas and proof.
+\end{proposition}
+
+The result applies mixture-identification and information arguments
+\citep{mclachlan2000finite,vandervaart1998asymptotic} to the declared grouped
+target.
+
+For example, $f_1=f_2$ implies $(1,-1,0,\ldots,0)^\top\in\mathcal V_0$,
+so identification requires $\zeta_1=\zeta_2$. Their sum can remain identified
+when the grouped component separates from other kernels; their individual
+masses cannot. Assigning duplicates to different branches can thus destroy
+identification of those branch masses.
+Appendix~\ref{app:worked-identification} gives an explicit Gaussian
+example and a near-duplicate information calculation.
+
+The bound conditions on fixed kernels and grouping; estimating these adds
+nuisance directions. Section~\ref{sec:intervals} evaluates full-chart
+intervals for the fitted six- and eight-parameter two-arm models.
+
+\begin{samepage}
+\subsection{Regular Fixed-Stratum Likelihood Theory}
+Joint estimation follows regular likelihood theory on an identifiable
+fixed-stratum chart \citep{vandervaart1998asymptotic}: the component
+structure is fixed, and a smooth parameterization assigns distinct laws
+to distinct parameter values. Write
+$\Theta\subseteq\R^{p}$ for its open parameter domain, $p$ for the number
+of free parameters, and $\vtheta_0$ for the true parameter. Derivatives
+$\nabla$ act on this parameter. A target
+$\psi:\Theta\to\R^q$ has Jacobian $\dot\psi\in\R^{q\times p}$.
+
+\begin{theorem}[Regular finite-SFD likelihood theory]
+\label{thm:regular-finite-sfd}
+Let $X_i\stackrel{\mathrm{iid}}\sim P_{\vtheta_0}$ in a finite SFD chart
+satisfying conditions \textup{(R1)--(R5)} of
+Appendix~\ref{app:regular-conditions}. Put
+$U_0=\nabla\log p_{\vtheta_0}$ and
+$I_0=\E_{\vtheta_0}(U_0U_0^\top)\succ0$.
+The consistent interior likelihood maximizer $\hat\vtheta_n$ satisfies
+\begin{equation}
+ \sqrt n(\hat\vtheta_n-\vtheta_0)
+ =I_0^{-1}n^{-1/2}\sum_i U_0(X_i)+o_p(1)
+ \ \rightsquigarrow\ \Normal(0,I_0^{-1}).
+ \label{eq:regular-limit}
+\end{equation}
+For every differentiable fixed-stratum target $\psi$,
+\begin{equation}
+ \sqrt n\{\psi(\hat\vtheta_n)-\psi(\vtheta_0)\}
+ \ \rightsquigarrow\ \Normal\!\left(0,
+ \dot\psi(\vtheta_0)I_0^{-1}\dot\psi(\vtheta_0)^\top\right).
+ \label{eq:target-limit}
+\end{equation}
+\end{theorem}
+The proof and regular contrast tests are in Appendix~\ref{app:regular-theory};
+Appendix~\ref{app:numerical-theory} treats numerical-likelihood transfer.
+\end{samepage}

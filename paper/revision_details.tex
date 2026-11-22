@@ -1,0 +1,88 @@
+\clearpage
+\section{Grouped Identification, Curved Fitting and Nonlinear Readouts}
+\label{app:revision-experiments}
+
+\paragraph{Fixed-kernel identification.}
+Each of the eight separation/sample-size settings has 200 independently
+seeded datasets. SLSQP starts at $(0.1,0.4,0.5)$, $(0.4,0.1,0.5)$,
+$(0.25,0.25,0.5)$ and $(0.15,0.15,0.7)$, with simplex constraints,
+weight lower bound $10^{-9}$, 500 iterations and objective tolerance
+$10^{-12}$. For the mean log likelihood $L$, stationarity requires solver
+success and $\max_j\partial_jL-\vweight^\top\nabla L\le10^{-6}$.
+A weight at or below $10^{-6}$ flags a boundary. The information calculation
+uses numerical rank tolerance $10^{-10}$; population identification follows
+from the kernel family, not from this numerical tolerance. Wald intervals
+use the observed-information pseudoinverse only for identified targets in
+its range at stationary interior fits. Intervals are not clipped to $[0,1]$.
+Table~\ref{tab:revision-identification} retains unavailable intervals in
+the denominator for availability and excludes them only from conditional
+coverage. Likelihood-null targets receive no interval.
+
+Three additional Newton fits use total pseudocount 5 and reference weights
+$(0.1,0.4,0.5)$, $(0.25,0.25,0.5)$ and $(0.4,0.1,0.5)$, at most 100
+iterations and KKT tolerance $10^{-8}$. Their curvature is not used for
+likelihood intervals. All starts and prior-sensitivity results are retained
+in the reproduction tables. Of 6400 unpenalized initializations, 6392 pass
+the KKT check; the eight exceptions are unselected starts with residuals
+slightly above $10^{-6}$. All 1600 selected fits and all 4800 penalized fits
+pass their respective stationarity checks. At exact duplication, changing
+the reference weights changes $w_1$ by a mean range of about $0.30$ at both
+sample sizes, despite the unchanged likelihood identification structure.
+
+\paragraph{Continuous curved branch.}
+Write $u=2s-1$ and
+$\mathbf B(s)=(u,u^2-1/3)^\top$. Rejection sampling uses the valid envelope
+$\exp(|\eta_1|+2|\eta_2|/3)$ for $\exp\{\boldsymbol\eta^\top\mathbf B(s)\}$.
+The four fitting coordinates are
+$(\operatorname{logit}\pi,\eta_1,\eta_2,\log\sigma)$.
+Their bounds are $[-4,4]$ for the first three and
+$[\log0.03,\log0.5]$ for the fourth. Starts are
+$(\operatorname{logit}0.7,0,0,\log0.12)$,
+$(\operatorname{logit}0.9,1,-1,\log0.25)$ and
+$(\operatorname{logit}0.5,-1,1,\log0.06)$.
+L-BFGS-B uses 300 iterations, objective tolerance $10^{-12}$, gradient
+tolerance $10^{-7}$ and at most 40 line-search steps. Scores differentiate
+the occupancy normalizer. Stationarity additionally requires projected
+mean-score infinity norm at most $10^{-5}$.
+
+At each selected fit, the training log density, mean score and Hessian are
+compared with 384-node evaluation. A 768-node rule checks that reference;
+Hessians use centered differences of analytic scores with step $10^{-4}$.
+For the first 16 training and 16 test points, independent adaptive
+Gauss--Kronrod integration compares 21-point and 15-point rules at relative
+tolerances $10^{-10}$ and $10^{-11}$. Density numerators, normalizers and
+their derivatives are integrated separately. These finite-query checks
+measure numerical agreement, not a uniform quadrature-error bound.
+All 750 initializations and all 250 selected fits are retained.
+Across selected fits, maximum disagreement between the 384- and 768-node
+rules is $9.91\times10^{-14}$ in log density, $2.57\times10^{-13}$ in
+individual scores and $3.99\times10^{-12}$ in Hessian operator norm.
+The 768-node rule and adaptive reference agree within $7.58\times10^{-13}$
+in log density and $1.41\times10^{-12}$ in score on the specified queries.
+All adaptive integrations report success. For the narrow tube, width RMSE
+falls from $0.0266$ at 12 nodes to $0.00174$ at 96 nodes; the latter is
+essentially unchanged at 192 nodes.
+
+\paragraph{Fully nested PBMC readouts.}
+The 25 outer splits are the same as in the earlier analysis. Each training
+set has a common stratified 75/25 inner split. Gene selection, scaling,
+two-component PCA and density features are fitted on inner training cells
+before validation, then refitted on all outer training cells. The SFD
+feature uses 24 MST landmarks, 12 Gauss--Legendre nodes per edge and the
+width/residual heuristic described above. GMM-8 uses three starts; KDE
+selects from $\{0.5,1,2\}$ times Scott's bandwidth inside its training data.
+
+The five logistic readouts use $C\in\{0.01,0.1,1,10\}$. They use PCs alone,
+PCs plus KDE log density, those features plus clipped SFD tube log odds,
+PCs plus density and seven GMM memberships, or the latter plus SFD odds.
+The boosted-tree readout uses only PCs, 100 iterations, learning rate 0.1,
+maximum leaves in $\{7,15\}$, $\ell_2$ penalty in $\{1,10\}$ and no early
+stopping. The RBF readout uses standardized PCs and 64 Nystrom features,
+with kernel parameter in $\{0.1,1\}$ and logistic $C\in\{0.1,10\}$.
+Every readout has four candidates, selected by the same validation log loss;
+scalers and bases use training rows only. The comparison contains 700
+candidate fits and 175 outer refits, with all predictions retained.
+Table~\ref{tab:revision-pbmc} uses split SDs, since cell splits overlap and
+do not supply independent donor replication.
+
+\input{revision_tables.tex}
