@@ -55,6 +55,10 @@ localized Gaussian blobs remain continuous components.
 
 ## Try It
 
+Use Python 3.12 for the full reproduction environment below. The core
+probability library also supports Python 3.10+. Archived PBMC classifiers
+require the exact scikit-learn version pinned in the reproduction extra.
+
 ```bash
 git clone https://github.com/ElvisCuiHan/stratified-flow-distributions.git
 cd stratified-flow-distributions
@@ -129,7 +133,8 @@ The 25 overlapping splits come from one collection, not 25 independent donors.
 Full runs are opt-in; verification and CI never start them. Frozen scores are
 retained independently of new runs. Exact font rendering and numerical
 optimization can vary across platforms. The [reference environment](environment.yml)
-records the original numerical-library versions.
+matches the formal revision studies. Earlier benchmarks used the separately
+documented [legacy environment](environment-legacy.yml).
 
 ## Repository
 

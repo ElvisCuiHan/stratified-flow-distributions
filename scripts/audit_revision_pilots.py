@@ -118,6 +118,16 @@ def density_replay(parameters, features):
         np.testing.assert_allclose(features[f"{split}_4"][:,-1],odds,atol=2e-9)
 
 
+def require_classifier_version(config):
+    import sklearn
+    expected = config["runtime"]["sklearn"]
+    if sklearn.__version__ != expected:
+        raise RuntimeError(
+            f"Archived classifiers require scikit-learn {expected}; found "
+            f"{sklearn.__version__}. Install the [reproduce] extra or use "
+            "environment.yml before replaying the formal PBMC archive.")
+
+
 def pbmc(path):
     results=pd.read_csv(path/"results.csv")
     predictions=pd.read_csv(path/"predictions.csv")
@@ -126,6 +136,7 @@ def pbmc(path):
     readouts=["PCs","PCs+density","PCs+density+SFD","PCs+density+GMM",
               "PCs+density+GMM+SFD","PCs+boosting","PCs+RBF"]
     config = json.loads((path/"run_parameters.json").read_text())
+    require_classifier_version(config)
     assert len(results)==7*config["reps"] and len(selection)==28*config["reps"]
     for rep in range(config["reps"]):
         inner=np.load(path/f"representation_{rep}_inner.npz")

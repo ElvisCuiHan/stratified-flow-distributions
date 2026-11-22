@@ -7,8 +7,10 @@ this release.
 
 ## Environment
 
-Use Python 3.10 or newer; the numerical reference environment is Python
-3.12.4, NumPy 1.26.4, SciPy 1.13.1, and scikit-learn 1.4.2.
+Use Python 3.12 for full reproduction. The formal revision archive records
+Python 3.12.4, NumPy 2.5.1, SciPy 1.17.1 and scikit-learn 1.9.0. These
+numerical versions are pinned for replaying saved classifiers; the checked
+environment also uses pandas 2.3.3 and joblib 1.5.3.
 
 ```bash
 conda env create -f environment.yml

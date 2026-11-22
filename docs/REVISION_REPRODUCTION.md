@@ -21,6 +21,11 @@ objects executes their serialization: use this command only for this trusted
 package or outputs you generated yourself, never an untrusted run directory.
 The numerical environment is recorded in the run configurations.
 
+Use `environment.yml` or the `[reproduce]` installation extra for these
+commands. They pin NumPy 2.5.1, SciPy 1.17.1 and scikit-learn 1.9.0 to
+the formal archive. The earlier benchmark environment is retained in
+`environment-legacy.yml`; it cannot load the newer saved classifiers.
+
 The archive omits redundant private source snapshots and execution logs.
 Source is supplied once under `scripts/` and `src/`. Configuration
 paths are made relative and file-integrity manifests are regenerated for the

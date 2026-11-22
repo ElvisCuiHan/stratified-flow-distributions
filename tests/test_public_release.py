@@ -93,3 +93,28 @@ def test_readme_api_example():
     np.testing.assert_allclose(law.responsibilities(x, n_grid=64).sum(axis=1), 1)
     finite = law.discretize(n_grid=64)
     assert np.isfinite(finite.logpdf(finite.rvs(10, random_state=42))).all()
+
+
+def test_reproduction_pins_match_formal_archive():
+    import json
+    tomllib = pytest.importorskip("tomllib")
+    config = json.loads((ROOT / "paper/evidence/revision_formal/pbmc/run_parameters.json").read_text())
+    with (ROOT / "pyproject.toml").open("rb") as stream:
+        requirements = tomllib.load(stream)["project"]["optional-dependencies"]["reproduce"]
+    for library, name in (("numpy", "numpy"), ("scipy", "scipy"), ("sklearn", "scikit-learn")):
+        assert f"{name}=={config['runtime'][library]}" in requirements
+
+
+def test_classifier_replay_rejects_incompatible_version(monkeypatch):
+    import sklearn
+    from scripts.audit_revision_pilots import require_classifier_version
+    monkeypatch.setattr(sklearn, "__version__", "1.4.2")
+    with pytest.raises(RuntimeError, match="require scikit-learn 1.9.0"):
+        require_classifier_version({"runtime": {"sklearn": "1.9.0"}})
+
+
+def test_classifier_replay_accepts_matching_version(monkeypatch):
+    import sklearn
+    from scripts.audit_revision_pilots import require_classifier_version
+    monkeypatch.setattr(sklearn, "__version__", "1.9.0")
+    require_classifier_version({"runtime": {"sklearn": "1.9.0"}})
