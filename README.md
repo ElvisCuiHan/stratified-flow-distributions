@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.png" alt="Stratified Flow Distributions: Branch Mass, Occupancy, and Noise. Elvis-derived contours and Doraemon-inspired generated observations." width="100%">
+<img src="docs/assets/banner.png" alt="Stratified Flow Distributions. Branch mass, occupancy and noise, illustrated by Elvis-derived contours and Doraemon-inspired generated observations." width="100%">
 
 **Stratified Flow Distributions: Branch Probabilities and Likelihood Computation**
 
@@ -20,7 +20,7 @@ can reflect either. SFD separates a branch's probability, the distribution of
 positions along it, and observation noise. Point masses and background density
 can coexist with those branches in the same probability law.
 
-This repository contains the Python implementation, a signed working paper,
+This repository contains the Python implementation, an author preprint,
 all 16 figures, and frozen per-run evidence. The current manuscript is being
 prepared for **Computational Statistics**; it is not an accepted article.
 
