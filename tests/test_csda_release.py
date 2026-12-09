@@ -11,7 +11,11 @@ def test_named_pdf_and_ai_disclosure():
     first = pdf.pages[0].extract_text()
     assert "Elvis Han Cui" in first and "Yuhan Evelyn Pan" in first
     text = "\n".join(page.extract_text() for page in pdf.pages)
-    assert "The authors used ChatGPT and Codex" in text
+    prose = re.sub(r"\s+", " ", text)
+    assert ("ChatGPT and Codex assisted with manuscript drafting and editing, "
+            "code development, and numerical checks.") in prose
+    assert ("The authors are responsible for the scientific content and its "
+            "verification.") not in prose
     assert "Under review as submission to TMLR" not in text
     assert "Not submitted" not in text
     assert "Appendix Appendix" not in text
