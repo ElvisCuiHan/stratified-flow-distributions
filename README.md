@@ -11,7 +11,9 @@
 [Paper](paper/sfd_preprint.pdf) · [Reproduce](docs/REPRODUCING.md) · [Figure Index](docs/FIGURES.md) · [Python API](docs/API.md)
 
 Elvis Han Cui · UCLA Biostatistics<br>
-Yuhan Evelyn Pan · ShanghaiTech University, School of Information Science and Technology
+Yuhan Evelyn Pan · ShanghaiTech University, School of Information Science and Technology<br>
+Lyeutsaon Zhuang Liu · Zhejiang University, College of Environmental and Resource Sciences;<br>
+Zhejiang University Alumni Association
 
 </div>
 
@@ -152,7 +154,7 @@ tests/                 Numerical and release-integrity tests
 
 ```bibtex
 @misc{cui2026sfd,
-  author = {Cui, Elvis Han and Pan, Yuhan Evelyn},
+  author = {Cui, Elvis Han and Pan, Yuhan Evelyn and Liu, Lyeutsaon Zhuang},
   title = {Stratified Flow Distributions: Branch Probabilities and Likelihood Computation},
   year = {2026},
   howpublished = {Preprint and accompanying software},

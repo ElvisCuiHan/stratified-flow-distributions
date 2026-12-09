@@ -7,9 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_named_pdf_and_ai_disclosure():
     pdf = PdfReader(ROOT / "paper/sfd_preprint.pdf")
-    assert pdf.metadata["/Author"] == "Elvis Han Cui; Yuhan Evelyn Pan"
-    first = pdf.pages[0].extract_text()
-    assert "Elvis Han Cui" in first and "Yuhan Evelyn Pan" in first
+    authors = ["Elvis Han Cui", "Yuhan Evelyn Pan", "Lyeutsaon Zhuang Liu"]
+    assert pdf.metadata["/Author"] == "; ".join(authors)
+    first = re.sub(r"\s+", " ", pdf.pages[0].extract_text())
+    assert all(name in first for name in authors)
+    for expected in ("College of Environmental and Resource Sciences",
+                     "Zhejiang University Alumni Association", "zhuang@zuaa.zju.edu.cn"):
+        assert expected in first
+    main = (ROOT / "paper/main.tex").read_text()
+    assert r"\author[3,4]{\fnm{Lyeutsaon Zhuang} \sur{Liu}}" in main
+    assert r"\author*[1]{\fnm{Elvis Han} \sur{Cui}}" in main
     text = "\n".join(page.extract_text() for page in pdf.pages)
     prose = re.sub(r"\s+", " ", text)
     assert ("ChatGPT and Codex assisted with manuscript drafting and editing, "
